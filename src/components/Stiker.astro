@@ -1,0 +1,20 @@
+---
+/** Satu stiker = satu warna = satu rubrik. Untuk pesan acak pakai warna "putih", "navy", atau "kuning". */
+interface Props {
+  warna?: string;
+  miring?: number;
+  href?: string;
+  kecil?: boolean;
+  lurus?: boolean;
+  class?: string;
+  style?: string;
+  [atribut: string]: unknown;
+}
+const { warna = 'putih', miring = -3, href, kecil, lurus, class: kelas = '', style = '', ...sisa } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag
+  href={href}
+  class:list={['stiker', `stiker--${warna}`, { 'stiker--kecil': kecil, 'stiker--lurus': lurus }, kelas]}
+  style={`--miring:${lurus ? 0 : miring}deg;${style}`}
+  {...sisa}><slot /></Tag>

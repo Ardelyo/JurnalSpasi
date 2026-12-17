@@ -1,0 +1,63 @@
+---
+import { ke } from '../lib/tautan';
+/**
+ * Kartu berita. Ada foto: foto bersudut bulat dengan stiker rubrik menempel di tepi.
+ * Tanpa foto: poster warna rubrik berisi pertanyaan khas rubrik dan tangan yang masuk dari tepi,
+ * jadi kartu tetap hidup tanpa harus memakai foto stok.
+ *
+ * varian: "biasa" (kisi), "utama" (berita pembuka, besar), "ringkas" (baris kecil dengan gambar mini).
+ */
+import { Image } from 'astro:assets';
+import Stiker from './Stiker.astro';
+import damai from '../assets/foto/tangan-damai.png';
+import { rubrik } from '../lib/rubrik';
+import { tanggalPendek, tanggalIso } from '../lib/format';
+import type { Berita } from '../lib/berita';
+
+interface Props {
+  berita: Berita;
+  varian?: 'biasa' | 'utama' | 'ringkas';
+  muat?: 'eager' | 'lazy';
+  /** Nama transisi bersama hanya boleh dipakai sekali per halaman. */
+  transisi?: boolean;
+  tagJudul?: 'h2' | 'h3';
+}
+const { berita, varian = 'biasa', muat = 'lazy', transisi = true, tagJudul = 'h3' } = Astro.props;
+const d = berita.data;
+const r = rubrik[d.rubrik];
+const href = ke(`/berita/${berita.id}/`);
+const Judul = tagJudul;
+const ukuran =
+  varian === 'utama'
+    ? { widths: [640, 960, 1400], sizes: '(min-width:1100px) 720px, (min-width:760px) 58vw, 100vw' }
+    : varian === 'ringkas'
+      ? { widths: [240, 400], sizes: '120px' }
+      : { widths: [400, 640, 800], sizes: '(min-width:1100px) 400px, (min-width:700px) 46vw, 100vw' };
+// Variasi kecil kemiringan stiker supaya kisi tidak terlihat seperti cetakan.
+const kemiringan = [-4, 3, -2, 5, -5, 2][berita.id.length % 6];
+---
+<article class:list={['kartu', `kartu--${varian}`]} data-rubrik={d.rubrik}>
+  <a class="kartu__tautan" href={href}>
+    <div class="kartu__media" transition:name={transisi ? `foto-${berita.id}` : undefined}>
+      {d.foto ? (
+        <Image class="kartu__foto" src={d.foto.src} alt={d.foto.alt} widths={ukuran.widths} sizes={ukuran.sizes} loading={muat} />
+      ) : (
+        <div class:list={['kartu__poster', `kartu__poster--${d.rubrik}`]} aria-hidden="true">
+          <span class="kartu__tanya">{d.pertanyaan ?? r.tanya}</span>
+          {varian !== 'ringkas' && <Image class="kartu__tangan" src={damai} alt="" widths={[200, 400]} sizes="180px" loading="lazy" />}
+        </div>
+      )}
+      {varian !== 'ringkas' && <Stiker warna={d.rubrik} kecil miring={kemiringan} class="kartu__stiker">{r.nama}</Stiker>}
+    </div>
+    <div class="kartu__teks">
+      <p class="kartu__meta meta">
+        {varian === 'ringkas' && <span class:list={['kartu__titik', `kartu__titik--${d.rubrik}`]}>{r.nama}</span>}
+        <time datetime={tanggalIso(d.tanggal)}>{tanggalPendek(d.tanggal)}</time>
+        {varian === 'utama' && <span>Oleh {d.penulis}</span>}
+        {d.contoh && <span class="baris__contoh">Contoh</span>}
+      </p>
+      <Judul class="kartu__judul judul-berita" transition:name={transisi ? `judul-${berita.id}` : undefined}>{d.judul}</Judul>
+      {varian !== 'ringkas' && <p class="kartu__ringkasan">{d.ringkasan}</p>}
+    </div>
+  </a>
+</article>

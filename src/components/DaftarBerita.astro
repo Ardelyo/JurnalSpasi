@@ -1,0 +1,106 @@
+---
+import { ke } from '../lib/tautan';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Stiker from './Stiker.astro';
+import KartuBerita from './KartuBerita.astro';
+import damai from '../assets/foto/tangan-damai.png';
+import pensil from '../assets/foto/pensil-warna.jpg';
+import { situs } from '../config';
+import { daftarRubrik, rubrik, type RubrikId } from '../lib/rubrik';
+import type { Berita } from '../lib/berita';
+
+interface Props {
+  judul: string;
+  judulHalaman?: string;
+  deskripsi: string;
+  isi?: string;
+  stikerHero?: { nama: string; warna: string };
+  /** Stiker kolase di sisi kanan hero (desktop). */
+  hiasan?: { t: string; w: string }[];
+  daftar: Berita[];
+  rubrikAktif?: RubrikId;
+  sebelumnya?: string;
+  berikutnya?: string;
+  halaman?: number;
+  jumlahHalaman?: number;
+  kosongKhusus?: string;
+}
+const { judul, judulHalaman, deskripsi, isi, stikerHero, hiasan = [], daftar, rubrikAktif, sebelumnya, berikutnya, halaman = 1, jumlahHalaman = 1, kosongKhusus } = Astro.props;
+const [utama, ...sisa] = halaman === 1 ? daftar : [undefined, ...daftar];
+const posisi = [
+  { x: '64%', y: '30%', r: -7 },
+  { x: '76%', y: '46%', r: 6 },
+  { x: '62%', y: '62%', r: -4 },
+];
+---
+<Base judul={judulHalaman ?? judul} deskripsi={deskripsi}>
+  <Hero kelas="hero--halaman hero--daftar">
+    <div class="bungkus">
+      {stikerHero && <p><span class={`stiker stiker--${stikerHero.warna}`} style="--miring:-4deg;margin-bottom:18px">{stikerHero.nama}</span></p>}
+      <h1 class="display judul-kuning">{judul}</h1>
+      {isi && <p class="lead" style="margin-top:24px">{isi}</p>}
+    </div>
+    {hiasan.slice(0, 3).map((h, i) => (
+      <Stiker warna={h.w} miring={posisi[i].r} class="s-daftar" aria-hidden="true" style={`--x:${posisi[i].x};--y:${posisi[i].y}`}>{h.t}</Stiker>
+    ))}
+    <div class="hero-daftar__tangan" aria-hidden="true">
+      <Image src={damai} alt="" widths={[260, 520]} sizes="(min-width:700px) 18vw, 120px" loading="eager" />
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" style="padding-bottom:104px">
+    <div class="bungkus">
+      <nav class="filter" aria-label="Pilih rubrik" style="margin-bottom:48px">
+        <Stiker href={ke("/berita/")} lurus warna="putih" aria-current={!rubrikAktif ? 'true' : undefined}>Semua</Stiker>
+        {daftarRubrik.map((r) => (
+          <Stiker href={ke(`/rubrik/${r.id}/`)} lurus warna={r.id} aria-current={rubrikAktif === r.id ? 'true' : undefined}>{r.nama}</Stiker>
+        ))}
+      </nav>
+
+      {daftar.length > 0 ? (
+        <>
+          {utama && (
+            <div class="daftar__utama">
+              <KartuBerita berita={utama} varian="utama" muat="eager" tagJudul="h2" />
+            </div>
+          )}
+          {sisa.length > 0 && (
+            <div class="kisi-kartu kisi-kartu--padat">
+              {sisa.map((b) => b && <KartuBerita berita={b} tagJudul="h2" />)}
+            </div>
+          )}
+        </>
+      ) : (
+        <div class="kosong-poster">
+          <div class="kosong-poster__teks">
+            <h2 class="judul-seksi">Belum ada tulisan di sini.</h2>
+            <p class="lead">Rubrik ini menunggu tulisan pertamanya. Bisa jadi itu punyamu.</p>
+            <ol class="kosong-poster__langkah" role="list">
+              <li><span><b>Buat karyamu.</b> Tulisan, puisi, gambar, atau komik.</span></li>
+              <li><span><b>Kirim ke redaksi</b> lewat DM @{situs.instagram.nama}.</span></li>
+              <li><span><b>Editor membaca,</b> lalu kami minta izinmu sebelum terbit.</span></li>
+            </ol>
+            <div class="tombol-baris">
+              <a class="tombol" href={situs.instagram.url} rel="noopener">Kirim lewat DM</a>
+              {kosongKhusus ? <a class="tombol tombol--garis" href={ke("/gabung/")}>Gabung SPASI</a> : <a class="tombol tombol--garis" href={ke("/berita/")}>Lihat semua berita</a>}
+            </div>
+          </div>
+          <div class="kosong-poster__gambar" aria-hidden="true">
+            <Image src={pensil} alt="" widths={[480, 800]} sizes="(min-width:900px) 440px, 90vw" loading="lazy" />
+            <Stiker warna={rubrikAktif ?? 'putih'} miring={-6} class="kosong-poster__stiker">Tulisanmu di sini?</Stiker>
+          </div>
+        </div>
+      )}
+
+      {(sebelumnya || berikutnya) && (
+        <nav class="halaman" aria-label="Halaman">
+          {sebelumnya ? <a class="tombol tombol--garis" rel="prev" href={sebelumnya}>Sebelumnya</a> : <span />}
+          <span class="meta" style="align-self:center">Halaman {halaman} dari {jumlahHalaman}</span>
+          {berikutnya ? <a class="tombol" rel="next" href={berikutnya}>Berikutnya</a> : <span />}
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>

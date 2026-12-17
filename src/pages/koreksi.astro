@@ -1,0 +1,159 @@
+---
+import { ke } from '../lib/tautan';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+import ponsel from '../assets/foto/ponsel.png';
+import { situs, tenggat, formulir } from '../config';
+const proses = [
+  { warna: 'pelajar', minta: 'Koreksi fakta', oleh: 'Editor, lalu pembina', hari: tenggat.koreksi, hasil: 'Catatan koreksi bertanggal di bawah berita. Isi lama tidak dihapus diam-diam.' },
+  { warna: 'karya', minta: 'Hapus foto atau nama', oleh: 'Pembina', hari: tenggat.hapus, hasil: 'Foto atau nama dicabut dari situs. Tidak perlu alasan.' },
+  { warna: 'news', minta: 'Hak jawab narasumber', oleh: 'Pemimpin redaksi dan pembina', hari: tenggat.hakJawab, hasil: 'Jawabanmu dimuat, atau kami jelaskan kenapa tidak.' },
+];
+---
+<Base
+  judul="Koreksi dan hapus"
+  deskripsi="Ada yang salah di berita Jurnal SPASI? Kirim koreksi, minta foto atau nama dihapus, atau gunakan hak jawab."
+  kakiBersambung
+>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Ada koreksi? Bilang aja.</h1>
+    </div>
+    <Stiker class="stiker-hero-lepas" warna="pelajar" miring={-6} aria-hidden="true" style="position:absolute;right:clamp(14px,8vw,160px);top:clamp(230px,20vw,320px);z-index:3">Dicek ke 2 sumber</Stiker>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" aria-labelledby="h-proses">
+    <div class="bungkus">
+      <h2 class="judul-seksi" id="h-proses">Setelah kamu kirim.</h2>
+      <ol class="proses" role="list">
+        {proses.map((p) => (
+          <li class={`proses__kartu proses__kartu--${p.warna}`}>
+            <h3>{p.minta}</h3>
+            <p class="proses__hari"><b>{p.hari}</b> hari sekolah</p>
+            <p class="proses__hasil">{p.hasil}</p>
+            <p class="proses__oleh">Ditangani: {p.oleh}</p>
+          </li>
+        ))}
+      </ol>
+      <p style="margin-top:28px;font-weight:700;max-width:60ch">
+        Orang tua atau wali boleh meminta foto atau nama anaknya dicabut kapan saja. Baca selengkapnya di <a href={ke("/kebijakan/#foto-privasi")}>kebijakan foto dan privasi</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="blok blok--naik blok--navy" id="kirim" aria-labelledby="h-kirim" style="padding-bottom:40px">
+    <div class="bungkus dua-kolom">
+      <div>
+        <h2 class="judul-seksi" id="h-kirim">Kirim ke redaksi.</h2>
+        <p class="lead" style="margin-top:28px">Sebut berita dan bagian yang dimaksud. Kontak balik boleh dikosongkan; kalau diisi, hanya dipakai untuk membalas dan dihapus setelah selesai.</p>
+        <figure class="contoh-koreksi" aria-label="Contoh catatan koreksi">
+          <Stiker warna="kuning" kecil miring={-6} class="contoh-koreksi__stiker">Begini nanti hasilnya</Stiker>
+          <div class="catatan-koreksi">
+            <p class="contoh-koreksi__judul">Catatan koreksi</p>
+            <p><b>21 Nov 2026:</b> Sebelumnya tertulis antrean kantin rata-rata 18 menit. Angka yang benar 12 menit. Terima kasih kepada pembaca yang memberi tahu.</p>
+          </div>
+          <figcaption>Catatannya bertanggal dan dimuat di bawah berita. Isi lama tidak dihapus diam-diam.</figcaption>
+        </figure>
+      </div>
+      <form class="form" novalidate data-formulir="koreksi" data-tabel="koreksi" data-url={formulir.supabaseUrl} data-key={formulir.supabaseKey} data-ig={situs.instagram.nama} data-jenis="koreksi">
+        <fieldset class="bidang" data-grup-wajib data-galat="Pilih jenis permintaan dulu, ya.">
+          <legend>Kamu mau apa?</legend>
+          <div class="pilihan">
+            <label><input type="radio" name="jenis" value="koreksi" required checked /><span class="stiker stiker--pelajar stiker--lurus">Koreksi fakta</span></label>
+            <label><input type="radio" name="jenis" value="hapus" /><span class="stiker stiker--karya stiker--lurus">Hapus foto atau nama</span></label>
+            <label><input type="radio" name="jenis" value="hak_jawab" /><span class="stiker stiker--news stiker--lurus">Hak jawab</span></label>
+          </div>
+          <p class="galat-bidang" id="k-jenis-g"></p>
+        </fieldset>
+        <div class="bidang">
+          <label for="k-berita">Berita mana? Tempel tautannya atau tulis judulnya.</label>
+          <input class="isian" id="k-berita" name="berita" required maxlength="300" autocomplete="off" placeholder="Contoh: judul berita" data-galat="Sebut berita yang dimaksud, ya." />
+          <p class="galat-bidang" id="k-berita-g"></p>
+        </div>
+        <div class="bidang">
+          <label for="k-peran">Kamu siapa?</label>
+          <select class="isian" id="k-peran" name="peran">
+            <option value="pembaca">Pembaca</option>
+            <option value="orang_tua">Orang tua atau wali</option>
+            <option value="siswa">Siswa yang disebut</option>
+            <option value="narasumber">Narasumber</option>
+          </select>
+        </div>
+        <div class="bidang">
+          <label for="k-penjelasan">
+            <span data-untuk="koreksi hak_jawab">Apa yang salah, dan apa yang benar?</span>
+            <span data-untuk="hapus" hidden>Ada yang ingin kamu sampaikan? (boleh dikosongkan)</span>
+          </label>
+          <textarea class="isian" id="k-penjelasan" name="penjelasan" required maxlength="1500" placeholder="Tulis singkat dan jelas" data-galat="Jelaskan singkat, ya. Satu atau dua kalimat cukup."></textarea>
+          <p class="galat-bidang" id="k-penjelasan-g"></p>
+        </div>
+        <div class="bidang">
+          <label for="k-kontak">Kontak balik (boleh dikosongkan)</label>
+          <input class="isian" id="k-kontak" name="kontak" maxlength="100" autocomplete="off" placeholder="Surel atau nomor WhatsApp" />
+          <p class="petunjuk">Hanya dipakai untuk membalas, lalu dihapus.</p>
+        </div>
+        <div class="jebakan" aria-hidden="true"><label>Jangan diisi<input type="text" name="situs_web" tabindex="-1" autocomplete="off" /></label></div>
+        <div><button class="tombol tombol--kuning" type="submit">Kirim ke redaksi</button></div>
+        <p class="form__status" role="status" aria-live="polite" data-status></p>
+        <template data-sukses>
+          <div class="form__sukses" tabindex="-1">
+            <h3>Masuk ke redaksi.</h3>
+            <p>Kami balas dalam {tenggat.koreksi} hari sekolah (permintaan hapus: {tenggat.hapus} hari sekolah). Terima kasih sudah memberi tahu.</p>
+          </div>
+        </template>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .contoh-koreksi { position: relative; margin: 48px 0 0; max-width: 440px; }
+  .contoh-koreksi .catatan-koreksi {
+    margin: 0;
+    background: var(--putih);
+    color: var(--navy);
+    border-color: var(--putih);
+    border-radius: 22px;
+    transform: rotate(-1.5deg);
+    box-shadow: 8px 8px 0 var(--langit);
+  }
+  .contoh-koreksi__judul { margin: 0 0 8px; font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+  .contoh-koreksi__stiker { position: absolute; top: -18px; right: 18px; z-index: 1; }
+  .contoh-koreksi figcaption { margin-top: 22px; font-size: 15px; font-weight: 600; opacity: 0.85; }
+  .proses { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 18px; }
+  .proses__kartu {
+    --w: var(--putih);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px;
+    border: var(--garis);
+    border-radius: 28px;
+    background: var(--w);
+    color: var(--navy);
+    box-shadow: 6px 6px 0 var(--navy);
+  }
+  .proses__kartu--pelajar { --w: var(--pelajar); }
+  .proses__kartu--karya { --w: var(--karya); color: var(--putih); }
+  .proses__kartu--news { --w: var(--news); }
+  .proses__kartu h3 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.05; }
+  .proses__hari { margin: 6px 0 4px; font-size: 20px; font-weight: 800; line-height: 1; }
+  .proses__hari b { display: block; font-size: clamp(88px, 9vw, 128px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.85; }
+  .proses__hasil { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .proses__oleh { margin: auto 0 0; padding-top: 14px; border-top: 2px solid currentColor; font-size: 15px; font-weight: 700; }
+  @media (min-width: 820px) { .proses { grid-template-columns: repeat(3, 1fr); gap: 22px; } .proses__kartu:nth-child(2) { transform: rotate(1.5deg); } }
+  /* Label berubah menurut jenis permintaan (data-jenis di formulir). */
+  form[data-jenis='hapus'] [data-untuk~='koreksi'],
+  form[data-jenis='hak_jawab'] [data-untuk='hapus'],
+  form[data-jenis='koreksi'] [data-untuk='hapus'] {
+    display: none;
+  }
+  form[data-jenis='hapus'] [data-untuk='hapus'] {
+    display: inline;
+  }
+</style>
+<script>
+  import '../scripts/formulir.ts';
+</script>

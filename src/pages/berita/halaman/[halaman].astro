@@ -1,0 +1,26 @@
+---
+import { ke } from '../../../lib/tautan';
+import DaftarBerita from '../../../components/DaftarBerita.astro';
+import { semuaBerita, PER_HALAMAN as PER } from '../../../lib/berita';
+export async function getStaticPaths() {
+  const semua = await semuaBerita();
+  const jumlah = Math.ceil(semua.length / PER);
+  // Halaman 1 ada di /berita/, jadi halaman bernomor mulai dari 2.
+  return Array.from({ length: Math.max(0, jumlah - 1) }, (_, i) => i + 2).map((n) => ({
+    params: { halaman: String(n) },
+    props: { n, jumlah, daftar: semua.slice((n - 1) * PER, n * PER) },
+  }));
+}
+const { n, jumlah, daftar } = Astro.props;
+---
+<DaftarBerita
+  judul="Berita."
+  judulHalaman={`Berita, halaman ${n}`}
+  deskripsi="Berita terbaru dari kelas, kantin, sampai lapangan SMPN 20 Bandung."
+  hiasan={[{ t: 'Baru terbit', w: 'kuning' }, { t: 'Dicek ke 2 sumber', w: 'pelajar' }]}
+  daftar={daftar}
+  halaman={n}
+  jumlahHalaman={jumlah}
+  sebelumnya={n === 2 ? ke('/berita/') : ke(`/berita/halaman/${n - 1}/`)}
+  berikutnya={n < jumlah ? ke(`/berita/halaman/${n + 1}/`) : undefined}
+/>

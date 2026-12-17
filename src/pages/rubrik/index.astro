@@ -1,0 +1,56 @@
+---
+import { ke } from '../../lib/tautan';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Stiker from '../../components/Stiker.astro';
+import { semuaBerita } from '../../lib/berita';
+import { daftarRubrik } from '../../lib/rubrik';
+import damai from '../../assets/foto/tangan-damai.png';
+import pensil from '../../assets/foto/pensil-strip.jpg';
+const semua = await semuaBerita();
+const dari = (id: string) => semua.filter((b) => b.data.rubrik === id);
+---
+<Base judul="Rubrik" deskripsi="Enam rubrik Jurnal SPASI: Pelajar, Duluh, Video, Podcast, Karya, dan News.">
+  <Hero kelas="hero--halaman hero--daftar">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Enam rubrik.</h1>
+      <p class="lead" style="margin-top:24px">Satu warna selalu berarti satu rubrik. Pilih yang kamu cari.</p>
+    </div>
+    {daftarRubrik.slice(0, 3).map((r, i) => (
+      <Stiker warna={r.id} miring={[-7, 6, -4][i]} class="s-daftar" aria-hidden="true" style={`--x:${['64%', '77%', '63%'][i]};--y:${['30%', '45%', '61%'][i]}`}>{r.tanya}</Stiker>
+    ))}
+    <div class="hero-daftar__tangan" aria-hidden="true">
+      <Image src={damai} alt="" widths={[260, 520]} sizes="(min-width:700px) 18vw, 120px" loading="eager" />
+    </div>
+  </Hero>
+  <section class="blok blok--naik blok--kuning" style="padding-bottom:104px">
+    <div class="bungkus">
+      <ul class="ubin-rubrik ubin-rubrik--besar" role="list">
+        {daftarRubrik.map((r) => {
+          const isi = dari(r.id);
+          return (
+            <li>
+              <a class:list={['ubin', `ubin--${r.id}`]} href={ke(`/rubrik/${r.id}/`)}>
+                <span class="ubin__atas">
+                  <span class="ubin__nama">{r.judul}</span>
+                  <span class="ubin__jumlah">{isi.length} tulisan</span>
+                </span>
+                <Stiker warna={r.id === 'duluh' ? 'navy' : 'putih'} miring={-5} class="ubin__tanya">{r.tanya}</Stiker>
+                <span class="ubin__isi">
+                  {r.isi} <span class="ubin__format">{r.format}</span>
+                </span>
+                {isi.length > 0 && (
+                  <span class="ubin__daftar">
+                    {isi.slice(0, 2).map((b) => <span>{b.data.judul}</span>)}
+                  </span>
+                )}
+                {r.id === 'karya' && <Image class="ubin__gambar" src={pensil} alt="" widths={[320, 640]} sizes="320px" loading="lazy" />}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</Base>

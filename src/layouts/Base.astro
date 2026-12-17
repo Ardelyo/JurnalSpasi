@@ -1,0 +1,104 @@
+---
+import { ke } from '../lib/tautan';
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/gabarito/wght.css';
+import gabaritoLatin from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import { situs, formulir } from '../config';
+
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+  gambar?: string;
+  tipe?: 'website' | 'article';
+  terbit?: Date;
+  jsonLd?: object[];
+  noindex?: boolean;
+  /** Footer menyambung blok navy di atasnya (tanpa lengkung sendiri). */
+  kakiBersambung?: boolean;
+}
+const {
+  judul,
+  deskripsi = situs.deskripsi,
+  gambar = '/og/default.png',
+  tipe = 'website',
+  terbit,
+  jsonLd = [],
+  noindex = false,
+  kakiBersambung = false,
+} = Astro.props;
+
+const judulLengkap = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: ${situs.tagline}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site).href;
+const gambarAbs = new URL(ke(gambar), Astro.site).href;
+
+const dataSitus = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsMediaOrganization',
+  name: situs.nama,
+  url: Astro.site?.href,
+  description: situs.deskripsi,
+  foundingDate: String(situs.sejak),
+  parentOrganization: { '@type': 'EducationalOrganization', name: situs.sekolah },
+  sameAs: [situs.instagram.url],
+  inLanguage: 'id-ID',
+};
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={kanonik} />
+    <meta name="theme-color" content="#1560D6" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" href={ke("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={ke("/apple-touch-icon.png")} />
+    <link rel="manifest" href={ke("/manifest.webmanifest")} />
+    <link rel="alternate" type="application/rss+xml" title={`${situs.nama} (RSS)`} href={ke("/rss.xml")} />
+    <link rel="preload" href={gabaritoLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:site_name" content={situs.nama} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content={tipe} />
+    <meta property="og:title" content={judulLengkap} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={gambarAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    {terbit && <meta property="article:published_time" content={terbit.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(dataSitus)} />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+    <!-- Dentuman pembuka beranda: sekali per kunjungan, dan tidak sama sekali bila "kurangi gerak" aktif. -->
+    <script is:inline>
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('spasi-intro')) {
+          document.documentElement.dataset.intro = '1';
+          sessionStorage.setItem('spasi-intro', '1');
+        }
+      } catch (e) {}
+    </script>
+    <ClientRouter />
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+    {formulir.beacon && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: formulir.beacon })} is:inline></script>
+    )}
+  </head>
+  <body>
+    <a class="loncat" href="#isi">Lompat ke isi</a>
+    <main id="isi" tabindex="-1">
+      <slot />
+    </main>
+    <Footer bersambung={kakiBersambung} />
+  </body>
+</html>

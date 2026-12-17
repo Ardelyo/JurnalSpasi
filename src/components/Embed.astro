@@ -1,0 +1,33 @@
+---
+/**
+ * Pemutar video dan podcast. Tidak ada pihak ketiga yang dimuat sebelum pembaca menekan tombol,
+ * jadi membuka berita tidak mengirim data pembaca (yang sebagian besar anak) ke YouTube atau Spotify.
+ */
+interface Props { jenis: 'youtube' | 'spotify' | 'instagram'; url: string; judul: string; }
+const { jenis, url, judul } = Astro.props;
+
+let src = '';
+let tautanAsli = url;
+try {
+  const u = new URL(url);
+  if (jenis === 'youtube') {
+    const id = u.hostname.includes('youtu.be') ? u.pathname.slice(1) : u.searchParams.get('v') ?? u.pathname.split('/').pop();
+    if (id && /^[\w-]{6,20}$/.test(id)) src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  } else if (jenis === 'spotify' && u.hostname.endsWith('spotify.com')) {
+    src = `https://open.spotify.com/embed${u.pathname}?utm_source=generator`;
+  }
+} catch { /* url salah: jatuh ke tautan biasa */ }
+const nama = { youtube: 'video di YouTube', spotify: 'podcast di Spotify', instagram: 'Instagram' }[jenis];
+---
+{src ? (
+  <div class:list={['embed', `embed--${jenis}`]} data-embed>
+    <div class="embed__bingkai">
+      <button class="embed__muat" type="button" data-src={src} data-judul={judul}>
+        <span class="tombol tombol--kuning">{jenis === 'youtube' ? 'Putar video' : 'Putar podcast'}</span>
+        <span>Memutar akan memuat {nama}. Sebelum itu, tidak ada data pembaca yang dikirim ke sana.</span>
+      </button>
+    </div>
+  </div>
+) : (
+  <p><a class="tombol tombol--garis" href={tautanAsli} rel="noopener">Buka di {nama}</a></p>
+)}

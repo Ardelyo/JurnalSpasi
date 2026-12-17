@@ -1,0 +1,23 @@
+---
+import { ke } from '../lib/tautan';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+---
+<Base judul="Halaman tidak ketemu" noindex kakiBersambung>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus galat404">
+      <h1 class="display judul-kuning">Halaman ini cuma spasi kosong.</h1>
+    </div>
+    <Stiker class="stiker-hero-lepas" warna="video" miring={-6} aria-hidden="true" style="position:absolute;right:clamp(14px,10vw,200px);top:clamp(240px,22vw,320px);z-index:3">Kok gitu?</Stiker>
+  </Hero>
+  <section class="blok blok--naik blok--navy" style="padding-bottom:40px">
+    <div class="bungkus">
+      <p class="lead">Tautannya mungkin salah ketik, atau beritanya sudah dipindah. Coba mulai dari beranda, atau cari di arsip.</p>
+      <div class="tombol-baris" style="margin-top:28px">
+        <a class="tombol tombol--kuning" href={ke("/")}>Ke beranda</a>
+        <a class="tombol tombol--kuning" href={ke("/arsip/")}>Cari di arsip</a>
+      </div>
+    </div>
+  </section>
+</Base>
