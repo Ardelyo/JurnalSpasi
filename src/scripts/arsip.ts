@@ -1,3 +1,4 @@
+import { ke } from '../lib/tautan';
 /**
  * Arsip: filter rubrik + pencarian. Tanpa JavaScript, semua berita tetap tampil dan chip menjadi tautan.
  * Dengan JavaScript: pencarian teks penuh lewat indeks Pagefind (dimuat hanya saat pembaca mengetik),
@@ -38,7 +39,7 @@ function pasang() {
   async function pagefind(): Promise<Pagefind | null> {
     if (pf !== undefined) return pf;
     try {
-      const url = '/pagefind/pagefind.js';
+      const url = ke('/pagefind/pagefind.js');
       pf = (await import(/* @vite-ignore */ url)) as Pagefind;
       await pf.init?.();
     } catch {

@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Stiker from '../components/Stiker.astro';
@@ -14,8 +15,8 @@ import Stiker from '../components/Stiker.astro';
     <div class="bungkus">
       <p class="lead">Tautannya mungkin salah ketik, atau beritanya sudah dipindah. Coba mulai dari beranda, atau cari di arsip.</p>
       <div class="tombol-baris" style="margin-top:28px">
-        <a class="tombol tombol--kuning" href="/">Ke beranda</a>
-        <a class="tombol tombol--kuning" href="/arsip/">Cari di arsip</a>
+        <a class="tombol tombol--kuning" href={ke("/")}>Ke beranda</a>
+        <a class="tombol tombol--kuning" href={ke("/arsip/")}>Cari di arsip</a>
       </div>
     </div>
   </section>

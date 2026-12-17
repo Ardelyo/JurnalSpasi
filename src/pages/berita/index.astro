@@ -1,4 +1,5 @@
 ---
+import { ke } from '../../lib/tautan';
 import DaftarBerita from '../../components/DaftarBerita.astro';
 import { semuaBerita, PER_HALAMAN } from '../../lib/berita';
 const semua = await semuaBerita();
@@ -13,5 +14,5 @@ const jumlah = Math.max(1, Math.ceil(semua.length / PER_HALAMAN));
   daftar={semua.slice(0, PER_HALAMAN)}
   halaman={1}
   jumlahHalaman={jumlah}
-  berikutnya={jumlah > 1 ? '/berita/halaman/2/' : undefined}
+  berikutnya={jumlah > 1 ? ke('/berita/halaman/2/') : undefined}
 />

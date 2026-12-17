@@ -11,6 +11,9 @@ import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
+// Di sub-path (GitHub Pages) alamat di HTML diawali BASE_PATH, sedangkan berkasnya ada di akar dist.
+const dasar = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const tanpaDasar = (u) => (dasar && u.startsWith(dasar + '/') ? u.slice(dasar.length) : u);
 if (!existsSync(dist)) {
   console.error('cek-build: folder dist tidak ada. Jalankan `npm run build` dulu.');
   process.exit(1);
@@ -31,7 +34,7 @@ const halaman = [];
 for await (const f of semua(dist)) if (f.endsWith('.html')) halaman.push(f);
 
 const ada = (url) => {
-  const bersih = decodeURIComponent(url.split('#')[0].split('?')[0]);
+  const bersih = decodeURIComponent(tanpaDasar(url).split('#')[0].split('?')[0]);
   const p = join(dist, bersih);
   return existsSync(p) && (!bersih.endsWith('/') || existsSync(join(p, 'index.html'))) || existsSync(join(p, 'index.html'));
 };
@@ -60,7 +63,7 @@ for (const f of halaman) {
 const beranda = await readFile(join(dist, 'index.html'), 'utf8');
 const js = new Set([...beranda.matchAll(/(?:<script[^>]+src|<link[^>]+rel="modulepreload"[^>]+href)="(\/[^"]+\.js)"/g)].map((m) => m[1]));
 let total = 0;
-for (const u of js) total += gzipSync(await readFile(join(dist, u))).length;
+for (const u of js) total += gzipSync(await readFile(join(dist, tanpaDasar(u)))).length;
 console.log(`JS beranda: ${(total / 1024).toFixed(1)} KB gzip dari ${js.size} berkas (anggaran ${ANGGARAN_JS / 1024} KB).`);
 if (total > ANGGARAN_JS) catat('/', `JavaScript beranda ${(total / 1024).toFixed(1)} KB melebihi anggaran 50 KB`);
 

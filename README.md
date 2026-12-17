@@ -41,6 +41,18 @@ Berita adalah berkas Markdown di `src/content/berita/`. Aturan redaksi ditegakka
 
 Alur normalnya lewat Notion (`npm run sync:notion`); lihat [docs/PANDUAN-SERAH-TERIMA.md](docs/PANDUAN-SERAH-TERIMA.md).
 
+## Terbitkan ke GitHub Pages
+
+Workflow `.github/workflows/pages.yml` membangun dan menerbitkan situs setiap ada perubahan di `main`.
+
+1. Di GitHub: **Settings > Pages > Build and deployment > Source: GitHub Actions** (sekali saja).
+2. Gabungkan perubahan ke `main`, atau jalankan workflow dari tab **Actions**.
+3. Situs terbit di `https://ardelyo.github.io/jurnalspasi/`.
+
+Alamat itu diatur oleh `SITE_URL` dan `BASE_PATH` di workflow. Semua tautan internal lewat `src/lib/tautan.ts`, jadi
+pindah ke domain sendiri cukup dengan mengganti `SITE_URL` dan mengosongkan `BASE_PATH`. GitHub Pages tidak membaca
+`public/_headers`, jadi header keamanan (CSP) baru berlaku di Cloudflare Pages.
+
 ## Sebelum rilis
 
 Situs ini sengaja gagal di `npm run build:rilis` selama masih ada tulisan contoh, foto contoh, kebijakan yang belum disetujui, surel kosong, atau formulir yang belum tersambung. Lihat daftarnya dengan:

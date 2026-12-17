@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
@@ -84,14 +85,14 @@ const d = terbaru?.data;
         <h2 class="judul-seksi" id="h-baca">Baca dulu,<br />baru percaya.</h2>
         <p class="lead">{situs.deskripsi}</p>
         <div class="tombol-baris">
-          <a class="tombol" href="/berita/">Baca berita terbaru</a>
+          <a class="tombol" href={ke("/berita/")}>Baca berita terbaru</a>
           <a class="tombol tombol--garis" href={situs.instagram.url} rel="noopener">@{situs.instagram.nama}</a>
         </div>
       </div>
 
       {d ? (
         <div class="kartu-terbaru">
-          <a class="kartu-terbaru__isi" href={`/berita/${terbaru.id}/`}>
+          <a class="kartu-terbaru__isi" href={ke(`/berita/${terbaru.id}/`)}>
             <div class="kartu-terbaru__foto" transition:name={`foto-${terbaru.id}`}>
               {d.foto
                 ? <Image src={d.foto.src} alt={d.foto.alt} widths={[360, 720]} sizes="(min-width:960px) 320px, 380px" loading="lazy" />
@@ -103,7 +104,7 @@ const d = terbaru?.data;
           </a>
           <Stiker warna="karya" miring={-6} class="s-lepas-1" aria-hidden="true">Sumbernya siapa?</Stiker>
           <Stiker warna="pelajar" miring={7} class="s-lepas-2">Dicek ke {d.sumber.length} sumber</Stiker>
-          <Stiker warna="putih" miring={-4} class="s-lepas-3" href={`/koreksi/?berita=${terbaru.id}`}>Ada salah? Kami koreksi</Stiker>
+          <Stiker warna="putih" miring={-4} class="s-lepas-3" href={ke(`/koreksi/?berita=${terbaru.id}`)}>Ada salah? Kami koreksi</Stiker>
         </div>
       ) : (
         <p class="kosong">Belum ada tulisan di sini. Mau jadi yang pertama?</p>
@@ -114,7 +115,7 @@ const d = terbaru?.data;
       <div class="bungkus jejak-bawah">
         <div class="kepala-seksi">
           <h2 class="judul-seksi">Baru terbit.</h2>
-          <a class="tombol tombol--garis" href="/berita/">Semua berita</a>
+          <a class="tombol tombol--garis" href={ke("/berita/")}>Semua berita</a>
         </div>
         <div class="kisi-kartu kisi-kartu--padat">
           {berikutnya.map((b) => <KartuBerita berita={b} />)}
@@ -132,7 +133,7 @@ const d = terbaru?.data;
           const akhir = terakhir(r.id);
           return (
             <li>
-              <a class:list={['ubin', `ubin--${r.id}`]} href={`/rubrik/${r.id}/`}>
+              <a class:list={['ubin', `ubin--${r.id}`]} href={ke(`/rubrik/${r.id}/`)}>
                 <span class="ubin__atas">
                   <span class="ubin__nama">{r.nama}</span>
                   <span class="ubin__jumlah">{jumlah(r.id)} tulisan</span>
@@ -161,7 +162,7 @@ const d = terbaru?.data;
         <ol class="tanya__daftar" role="list">
           {dariPertanyaan.map((b, i) => (
             <li>
-              <a href={`/berita/${b.id}/`}>
+              <a href={ke(`/berita/${b.id}/`)}>
                 <Stiker warna={b.data.rubrik} miring={[-6, 4, -3, 6][i]} class="tanya__stiker">{b.data.pertanyaan}</Stiker>
                 <span class="tanya__jawab"><span class="meta">Jadi berita</span><b>{b.data.judul}</b></span>
               </a>
@@ -180,7 +181,7 @@ const d = terbaru?.data;
           <div class="gabung-stiker">
             {meja.map((m, i) => <Stiker warna={m.warna} miring={[-3, 2, -2, 3, -1][i % 5]} lurus={false}>{m.nama}</Stiker>)}
           </div>
-          <a class="tombol tombol--kuning" href="/gabung/">Daftar OPREC</a>
+          <a class="tombol tombol--kuning" href={ke("/gabung/")}>Daftar OPREC</a>
         </>
       ) : (
         <>

@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
@@ -37,7 +38,7 @@ const proses = [
         ))}
       </ol>
       <p style="margin-top:28px;font-weight:700;max-width:60ch">
-        Orang tua atau wali boleh meminta foto atau nama anaknya dicabut kapan saja. Baca selengkapnya di <a href="/kebijakan/#foto-privasi">kebijakan foto dan privasi</a>.
+        Orang tua atau wali boleh meminta foto atau nama anaknya dicabut kapan saja. Baca selengkapnya di <a href={ke("/kebijakan/#foto-privasi")}>kebijakan foto dan privasi</a>.
       </p>
     </div>
   </section>

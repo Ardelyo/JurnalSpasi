@@ -1,4 +1,5 @@
 ---
+import { ke } from '../../lib/tautan';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
@@ -30,7 +31,7 @@ const dari = (id: string) => semua.filter((b) => b.data.rubrik === id);
           const isi = dari(r.id);
           return (
             <li>
-              <a class:list={['ubin', `ubin--${r.id}`]} href={`/rubrik/${r.id}/`}>
+              <a class:list={['ubin', `ubin--${r.id}`]} href={ke(`/rubrik/${r.id}/`)}>
                 <span class="ubin__atas">
                   <span class="ubin__nama">{r.judul}</span>
                   <span class="ubin__jumlah">{isi.length} tulisan</span>

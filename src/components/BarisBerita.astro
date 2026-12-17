@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import Stiker from './Stiker.astro';
 import { rubrik } from '../lib/rubrik';
 import { tanggalPendek } from '../lib/format';
@@ -7,8 +8,8 @@ interface Props { berita: Berita; tampilTanggal?: boolean; }
 const { berita, tampilTanggal = true } = Astro.props;
 const d = berita.data;
 ---
-<li data-rubrik={d.rubrik} data-url={`/berita/${berita.id}/`} data-teks={`${d.judul} ${d.ringkasan} ${rubrik[d.rubrik].nama}`.toLowerCase()}>
-  <a class:list={['baris', { 'baris--polos': !tampilTanggal }]} href={`/berita/${berita.id}/`}>
+<li data-rubrik={d.rubrik} data-url={ke(`/berita/${berita.id}/`)} data-teks={`${d.judul} ${d.ringkasan} ${rubrik[d.rubrik].nama}`.toLowerCase()}>
+  <a class:list={['baris', { 'baris--polos': !tampilTanggal }]} href={ke(`/berita/${berita.id}/`)}>
     {tampilTanggal && <time class="baris__tgl meta" datetime={d.tanggal.toISOString().slice(0, 10)}>{tanggalPendek(d.tanggal)}</time>}
     <span class="baris__judul judul-berita" transition:name={`judul-${berita.id}`}>{d.judul}{d.contoh && <span class="baris__contoh">Contoh</span>}</span>
     <Stiker warna={d.rubrik} lurus kecil>{rubrik[d.rubrik].nama}</Stiker>

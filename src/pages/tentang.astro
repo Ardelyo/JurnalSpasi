@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import kamera from '../assets/foto/kamera.png';
@@ -60,7 +61,7 @@ const langkah = [
       <div>
         <h2 class="judul-seksi" id="h-alur">Dari tulisan sampai terbit.</h2>
         <p class="lead" style="margin-top:24px">Setiap berita melewati orang yang berbeda sebelum kamu membacanya.</p>
-        <p style="margin-top:20px"><a class="tombol tombol--garis" href="/kebijakan/">Baca kebijakan redaksi</a></p>
+        <p style="margin-top:20px"><a class="tombol tombol--garis" href={ke("/kebijakan/")}>Baca kebijakan redaksi</a></p>
       </div>
       <ol class="langkah" role="list">
         {langkah.map((l) => <li><span><strong>{l.judul}</strong>{l.isi}</span></li>)}
@@ -74,7 +75,7 @@ const langkah = [
       <ul class="ubin-rubrik" role="list" style="margin-top:40px">
         {daftarRubrik.map((r) => (
           <li>
-            <a class:list={['ubin', `ubin--${r.id}`]} href={`/rubrik/${r.id}/`} style={r.id === 'duluh' ? 'background:var(--kuning)' : undefined}>
+            <a class:list={['ubin', `ubin--${r.id}`]} href={ke(`/rubrik/${r.id}/`)} style={r.id === 'duluh' ? 'background:var(--kuning)' : undefined}>
               <span class="ubin__atas"><span class="ubin__nama">{r.nama}</span></span>
               <Stiker warna={r.id === 'duluh' ? 'navy' : 'putih'} miring={-5} class="ubin__tanya">{r.tanya}</Stiker>
               <span class="ubin__isi">{r.isi}</span>
@@ -105,8 +106,8 @@ const langkah = [
       <h2 class="judul-seksi" id="h-kontak">Ada kabar? Kirim ke kami.</h2>
       <div class="tombol-baris" style="margin-top:32px">
         <a class="tombol tombol--kuning" href={situs.instagram.url} rel="noopener">DM @{situs.instagram.nama}</a>
-        <a class="tombol tombol--kuning" href="/koreksi/">Kirim koreksi</a>
-        <a class="tombol tombol--kuning" href="/gabung/">Gabung SPASI</a>
+        <a class="tombol tombol--kuning" href={ke("/koreksi/")}>Kirim koreksi</a>
+        <a class="tombol tombol--kuning" href={ke("/gabung/")}>Gabung SPASI</a>
         {situs.email && <a class="tombol tombol--kuning" href={`mailto:${situs.email}`}>{situs.email}</a>}
       </div>
     </div>

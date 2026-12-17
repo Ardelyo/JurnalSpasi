@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { situs } from '../config';
 import { semuaBerita } from '../lib/berita';
+import { ke } from '../lib/tautan';
 import { rubrik } from '../lib/rubrik';
 
 export async function GET(context: APIContext) {
@@ -16,7 +17,7 @@ export async function GET(context: APIContext) {
       title: b.data.judul,
       description: b.data.ringkasan,
       pubDate: b.data.tanggal,
-      link: `/berita/${b.id}/`,
+      link: ke(`/berita/${b.id}/`),
       categories: [rubrik[b.data.rubrik].nama],
       // Nama panggilan saja; RSS wajib memuat surel di <author>, jadi memakai dc:creator.
       customData: `<dc:creator>${b.data.penulis}</dc:creator>`,

@@ -1,3 +1,4 @@
+import { ke } from './tautan';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { RubrikId } from './rubrik';
 
@@ -21,7 +22,7 @@ export async function bacaJuga(b: Berita, n = 3) {
   return [...sama, ...sisa].slice(0, n);
 }
 
-export const tautanBerita = (b: Berita) => `/berita/${b.id}/`;
+export const tautanBerita = (b: Berita) => ke(`/berita/${b.id}/`);
 
 /** Jumlah berita per halaman di /berita/. */
 export const PER_HALAMAN = 10;

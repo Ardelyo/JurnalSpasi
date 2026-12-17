@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { situs, oprec, tenggat } from '../config';
@@ -70,7 +71,7 @@ const janji = [
           <li><strong>Permintaan hapus foto atau nama dari orang tua atau wali:</strong> ditangani pembina dalam {tenggat.hapus} hari sekolah, tanpa perlu alasan.</li>
           <li><strong>Hak jawab narasumber:</strong> dijawab dalam {tenggat.hakJawab} hari sekolah. Jawaban dimuat, atau kami menjelaskan kenapa tidak.</li>
         </ul>
-        <p><a href="/koreksi/">Kirim koreksi atau permintaan hapus</a>. Tautan ini juga ada di bagian bawah setiap halaman.</p>
+        <p><a href={ke("/koreksi/")}>Kirim koreksi atau permintaan hapus</a>. Tautan ini juga ada di bagian bawah setiap halaman.</p>
 
         <h2 id="foto-privasi">Foto dan privasi</h2>
         <p>Semua yang menyangkut siswa di bawah 18 tahun kami perlakukan sebagai data anak: dikumpulkan seminimal mungkin, dengan izin orang tua, dan bisa dicabut.</p>
@@ -99,7 +100,7 @@ const janji = [
 
         <h2 id="lisensi">Lisensi dan kredit</h2>
         <p>Foto dan musik hanya dari sumber berlisensi bebas atau karya tim sendiri. Kredit ditulis di setiap berita.{situs.fotoContoh ? ' Foto contoh yang saat ini dipakai berlisensi CC0, dan akan diganti dengan foto tim.' : ''}</p>
-        <p>Menemukan sesuatu yang tidak sesuai dengan kebijakan ini? <a href="/koreksi/">Beri tahu kami</a>.</p>
+        <p>Menemukan sesuatu yang tidak sesuai dengan kebijakan ini? <a href={ke("/koreksi/")}>Beri tahu kami</a>.</p>
       </div>
       </div>
     </div>

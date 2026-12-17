@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource-variable/gabarito/wght.css';
 import gabaritoLatin from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
@@ -30,7 +31,7 @@ const {
 
 const judulLengkap = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: ${situs.tagline}`;
 const kanonik = new URL(Astro.url.pathname, Astro.site).href;
-const gambarAbs = new URL(gambar, Astro.site).href;
+const gambarAbs = new URL(ke(gambar), Astro.site).href;
 
 const dataSitus = {
   '@context': 'https://schema.org',
@@ -55,10 +56,10 @@ const dataSitus = {
     <meta name="theme-color" content="#1560D6" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="alternate" type="application/rss+xml" title={`${situs.nama} (RSS)`} href="/rss.xml" />
+    <link rel="icon" href={ke("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={ke("/apple-touch-icon.png")} />
+    <link rel="manifest" href={ke("/manifest.webmanifest")} />
+    <link rel="alternate" type="application/rss+xml" title={`${situs.nama} (RSS)`} href={ke("/rss.xml")} />
     <link rel="preload" href={gabaritoLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={situs.nama} />

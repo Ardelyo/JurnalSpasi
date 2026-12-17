@@ -1,4 +1,5 @@
 ---
+import { ke } from '../lib/tautan';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
@@ -68,7 +69,7 @@ import '../styles/beranda.css';
             <p class="meta" style="margin-top:20px;font-weight:600;max-width:46ch;opacity:.9">
               Kamu masih di bawah 18 tahun, jadi orang tua atau wali perlu mengizinkan. Data pendaftar hanya dibaca panitia OPREC
               dan dihapus {oprec.hapusSetelahHari} hari setelah seleksi. Kelas dan nama lengkapmu tidak pernah dimuat di situs.
-              Baca <a href="/kebijakan/#data-oprec">kebijakan data</a>.
+              Baca <a href={ke("/kebijakan/#data-oprec")}>kebijakan data</a>.
             </p>
           </>
         ) : (

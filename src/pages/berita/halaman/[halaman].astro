@@ -1,4 +1,5 @@
 ---
+import { ke } from '../../../lib/tautan';
 import DaftarBerita from '../../../components/DaftarBerita.astro';
 import { semuaBerita, PER_HALAMAN as PER } from '../../../lib/berita';
 export async function getStaticPaths() {
@@ -20,6 +21,6 @@ const { n, jumlah, daftar } = Astro.props;
   daftar={daftar}
   halaman={n}
   jumlahHalaman={jumlah}
-  sebelumnya={n === 2 ? '/berita/' : `/berita/halaman/${n - 1}/`}
-  berikutnya={n < jumlah ? `/berita/halaman/${n + 1}/` : undefined}
+  sebelumnya={n === 2 ? ke('/berita/') : ke(`/berita/halaman/${n - 1}/`)}
+  berikutnya={n < jumlah ? ke(`/berita/halaman/${n + 1}/`) : undefined}
 />

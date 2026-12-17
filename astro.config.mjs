@@ -4,6 +4,8 @@ import sitemap from '@astrojs/sitemap';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 
 const site = process.env.SITE_URL || 'https://jurnalspasi.pages.dev';
+// Sub-path hanya dipakai di GitHub Pages (mis. "/jurnalspasi"). Domain sendiri: kosongkan.
+const base = process.env.BASE_PATH || '/';
 
 // Isi berita tidak boleh memuat HTML bebas (rencana, bagian Teknis).
 // Hanya elemen teks dasar yang lolos; skrip, iframe, dan gaya sebaris dibuang.
@@ -24,6 +26,7 @@ const skemaAman = {
 
 export default defineConfig({
   site,
+  base,
   trailingSlash: 'always',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
