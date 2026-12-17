@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import Stiker from '../components/Stiker.astro';
 import ponsel from '../assets/foto/ponsel.png';
 import { situs, oprec, meja, formulir } from '../config';
+import '../styles/beranda.css';
 ---
 <Base
   judul="Gabung SPASI"
@@ -15,27 +16,43 @@ import { situs, oprec, meja, formulir } from '../config';
     <div class="bungkus" style="text-align:center">
       <h1 class="display judul-kuning" style="margin-inline:auto;max-width:none;font-size:clamp(52px,9.6vw,136px)">{oprec.buka ? 'Ada kursi kosong di redaksi.' : 'Kursi redaksi sedang penuh.'}</h1>
     </div>
-    <Stiker warna="putih" miring={-7} aria-hidden="true" style="position:absolute;left:clamp(14px,6vw,120px);top:clamp(300px,24vw,330px);z-index:3">Boleh gabung?</Stiker>
-    <Stiker warna="pelajar" miring={7} aria-hidden="true" style="position:absolute;right:clamp(14px,5vw,100px);top:clamp(320px,27vw,350px);z-index:3">Gak bisa nulis, gimana?</Stiker>
+    <Stiker warna="putih" miring={-7} aria-hidden="true" class="gabung__s1" style="position:absolute;left:clamp(14px,6vw,120px);top:clamp(300px,24vw,330px);z-index:3">Boleh gabung?</Stiker>
+    <Stiker warna="pelajar" miring={7} aria-hidden="true" class="gabung__s2" style="position:absolute;right:clamp(14px,5vw,100px);top:clamp(320px,27vw,350px);z-index:3">Gak bisa nulis, gimana?</Stiker>
     <div style="position:absolute;left:50%;bottom:calc(var(--tinggi-lengkung) * -0.25);width:clamp(300px,30vw,440px);transform:translateX(-79.5%);z-index:1" aria-hidden="true">
-      <Image src={ponsel} alt="" widths={[440, 880]} sizes="(min-width:700px) 30vw, 300px" loading="lazy" />
+      <Image src={ponsel} alt="" widths={[440, 880]} sizes="(min-width:700px) 30vw, 300px" loading="eager" />
+      <div class="ponsel__layar">
+        <div class="ponsel__kartu">
+          <b>spasi</b>
+          <p>OPREC dibuka.</p>
+          <i class="ponsel__meja">{meja.map((m) => <span class={`latar--${m.warna}`} />)}</i>
+        </div>
+      </div>
     </div>
   </Hero>
 
   <section class="blok blok--naik blok--kuning" aria-labelledby="h-meja">
     <div class="bungkus">
-      <h2 class="judul-seksi" id="h-meja">Pilih mejamu.</h2>
-      <ul class="rubrik-daftar" role="list" style="margin-top:28px">
-        {meja.map((m) => (
-          <li>
-            <div class="rubrik-baris meja-baris">
-              <span class="rubrik-baris__nama" style="font-size:clamp(40px,7vw,88px)">{m.nama}</span>
-              <span class="lead" style="font-weight:600;max-width:36ch">{m.kerja}</span>
-            </div>
+      <div class="kepala-seksi">
+        <h2 class="judul-seksi" id="h-meja">Pilih mejamu.</h2>
+        <p class="lead"><b>Gak bisa nulis?</b> Santai. Cuma satu dari lima meja yang kerjanya menulis.</p>
+      </div>
+      <ul class="meja" role="list">
+        {meja.map((m, i) => (
+          <li class:list={['meja__kartu', `meja__kartu--${m.warna}`]}>
+            <span class="meja__nomor">{String(i + 1)}</span>
+            <h3 class="meja__nama">{m.nama}</h3>
+            <p class="meja__kerja">{m.kerja}</p>
+            <Stiker warna={m.warna === 'putih' ? 'navy' : 'putih'} kecil miring={[-4, 3, -2, 4, -3][i]} class="meja__cocok">Cocok kalau: {m.cocok}</Stiker>
           </li>
         ))}
       </ul>
-      <p style="margin-top:24px;font-weight:800">Tahapan: isi formulir, seleksi oleh redaksi, pengumuman di @{situs.instagram.nama}.</p>
+
+      <ol class="tahap" role="list">
+        <li><b>Isi formulir</b><span>Lima menit, di bawah ini.</span></li>
+        <li><b>Seleksi redaksi</b><span>Kami baca alasanmu satu per satu.</span></li>
+        <li><b>Pengumuman</b><span>Diumumkan di @{situs.instagram.nama}.</span></li>
+      </ol>
+      {oprec.buka && <p style="margin-top:36px"><a class="tombol" href="#daftar">Isi formulir</a></p>}
     </div>
   </section>
 
@@ -126,8 +143,142 @@ import { situs, oprec, meja, formulir } from '../config';
 
 <style is:global>
   .hero--gabung { min-height: clamp(520px, 52vw, 700px); }
-  .meja-baris { grid-template-columns: 1fr; }
-  @media (min-width: 800px) { .meja-baris { grid-template-columns: 1.1fr 1fr; align-items: center; } }
+  @media (max-width: 699px) {
+    .gabung__s1 { display: none; }
+    .hero--gabung .gabung__s2 { top: auto !important; bottom: 96px; right: 10px !important; }
+    .meja__kartu { min-height: 0; padding-right: 76px; }
+    .meja__nomor { font-size: 72px; right: 16px; top: 4px; }
+  }
+
+  .ponsel__kartu i.ponsel__meja {
+    display: flex;
+    flex-direction: column;
+    gap: 3cqw;
+    background: none;
+    border-radius: 0;
+    padding-bottom: 7cqw;
+  }
+  .ponsel__meja span { flex: 1; border-radius: 3cqw; border: 0.8cqw solid var(--navy); }
+  .latar--pelajar { background: var(--pelajar); }
+  .latar--video { background: var(--video); }
+  .latar--duluh { background: var(--navy); }
+  .latar--podcast { background: var(--podcast); }
+  .latar--putih { background: var(--putih); }
+
+  .meja {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+  .meja__kartu {
+    --bg: var(--putih);
+    --fg: var(--navy);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 260px;
+    padding: 26px 26px 30px;
+    border: var(--garis);
+    border-radius: 28px;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: 6px 6px 0 var(--navy);
+    overflow: hidden;
+  }
+  .meja__kartu--pelajar { --bg: var(--pelajar); }
+  .meja__kartu--video { --bg: var(--video); --fg: var(--putih); }
+  .meja__kartu--duluh { --bg: var(--navy); --fg: var(--kuning); }
+  .meja__kartu--podcast { --bg: var(--podcast); }
+  .meja__nomor {
+    position: absolute;
+    right: 18px;
+    top: -6px;
+    font-size: 120px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    opacity: 0.22;
+  }
+  .meja__nama {
+    margin: 0;
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    max-width: 8ch;
+  }
+  .meja__kerja {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    max-width: 26ch;
+  }
+  .meja__cocok {
+    align-self: flex-start;
+    margin-top: auto;
+    max-width: calc(100% - 6px);
+    white-space: normal;
+    line-height: 1.2;
+    transform: rotate(var(--miring));
+  }
+  @media (min-width: 700px) {
+    .meja { grid-template-columns: repeat(2, 1fr); }
+    .meja__kartu:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .meja { grid-template-columns: repeat(6, 1fr); gap: 22px; }
+    .meja__kartu { grid-column: span 2; }
+    .meja__kartu:nth-child(4), .meja__kartu:last-child { grid-column: span 3; }
+  }
+
+  .tahap {
+    list-style: none;
+    counter-reset: tahap;
+    margin: 64px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 22px;
+  }
+  .tahap li {
+    counter-increment: tahap;
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 16px;
+    align-items: center;
+  }
+  .tahap li::before {
+    content: counter(tahap);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--kuning);
+    font-size: 26px;
+    font-weight: 900;
+  }
+  .tahap b { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .tahap span { font-size: 17px; font-weight: 600; }
+  @media (min-width: 800px) {
+    .tahap { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .tahap li { grid-template-columns: 1fr; row-gap: 6px; }
+    .tahap li::before { grid-row: auto; margin-bottom: 10px; }
+    .tahap li:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 72px;
+      right: 12px;
+      top: 28px;
+      border-top: 3px dashed var(--navy);
+    }
+  }
 </style>
 <script>
   import '../scripts/formulir.ts';

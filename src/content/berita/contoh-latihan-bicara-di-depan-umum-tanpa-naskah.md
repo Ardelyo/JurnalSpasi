@@ -4,6 +4,7 @@ rubrik: pelajar
 penulis: "Redaksi SPASI"
 tanggal: 2026-05-12
 ringkasan: "Kelas Public Speaking bersama Duta Sekolah dan Duta Literasi SMKN 15 Bandung mengajak siswa berlatih bicara tanpa naskah."
+pertanyaan: "Ngomong tanpa naskah, bisa?"
 foto:
   src: ../../assets/foto/polaroid.jpg
   alt: "Foto polaroid dengan kamera instan hijau yang buram di latar belakang"

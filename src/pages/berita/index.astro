@@ -9,6 +9,7 @@ const jumlah = Math.max(1, Math.ceil(semua.length / PER_HALAMAN));
   judulHalaman="Berita"
   deskripsi="Berita terbaru dari kelas, kantin, sampai lapangan SMPN 20 Bandung."
   isi="Yang terbaru ada di atas. Mau cari yang lama? Buka arsip."
+  hiasan={[{ t: 'Baru terbit', w: 'kuning' }, { t: 'Dicek ke 2 sumber', w: 'pelajar' }, { t: 'Ada salah? Kami koreksi', w: 'putih' }]}
   daftar={semua.slice(0, PER_HALAMAN)}
   halaman={1}
   jumlahHalaman={jumlah}

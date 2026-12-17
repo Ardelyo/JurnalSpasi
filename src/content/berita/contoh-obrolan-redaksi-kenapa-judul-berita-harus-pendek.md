@@ -4,6 +4,12 @@ rubrik: podcast
 penulis: "Redaksi SPASI"
 tanggal: 2026-10-20
 ringkasan: "Contoh episode podcast. Pemutar baru dimuat setelah pembaca menekan tombolnya."
+pertanyaan: "Judul kok pendek-pendek?"
+foto:
+  src: ../../assets/foto/mikrofon.jpg
+  alt: "Mikrofon studio di dudukan anti-getar, dengan lampu merah perekam di belakangnya"
+  kredit: "Foto contoh CC0, Maciej Korsan"
+izinFoto: tanpa-wajah
 sumber:
   - nama: "Sumber contoh 1"
   - nama: "Sumber contoh 2"

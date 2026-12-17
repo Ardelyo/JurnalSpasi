@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Stiker from '../../components/Stiker.astro';
-import BarisBerita from '../../components/BarisBerita.astro';
+import KartuBerita from '../../components/KartuBerita.astro';
 import Embed from '../../components/Embed.astro';
 import kamera from '../../assets/foto/kamera.png';
 import { situs } from '../../config';
@@ -51,39 +51,45 @@ const jsonLd = [
     ],
   },
 ];
+// Perkiraan waktu baca: 200 kata per menit, dibulatkan ke atas.
+const menitBaca = Math.max(1, Math.ceil(((b.body ?? '').split(/\s+/).length + d.ringkasan.split(/\s+/).length) / 200));
 const teksWa = encodeURIComponent(`${d.judul} ${url}`);
 ---
 <Base judul={d.judul} deskripsi={d.ringkasan} gambar={gambarOg} tipe="article" terbit={d.tanggal} jsonLd={jsonLd} noindex={d.contoh}>
   <Hero kelas="hero--halaman artikel-hero">
     <div class="bungkus">
-      <Stiker warna={d.rubrik} miring={-4} href={`/rubrik/${d.rubrik}/`}>{r.nama}</Stiker>
+      <div class="artikel-hero__stiker">
+        <Stiker warna={d.rubrik} miring={-4} href={`/rubrik/${d.rubrik}/`}>{r.nama}</Stiker>
+        {d.pertanyaan && <Stiker warna="putih" miring={3} class="artikel-hero__tanya"><span class="artikel-hero__kamu">Kamu nanya:</span> {d.pertanyaan}</Stiker>}
+      </div>
       <h1 class="display judul-kuning" transition:name={`judul-${b.id}`}>{d.judul}</h1>
+      <p class="artikel-hero__meta">
+        <span>Oleh <b>{d.penulis}</b></span>
+        <time datetime={tanggalIso(d.tanggal)}>{tanggalPanjang(d.tanggal)}</time>
+        <span>{menitBaca} menit baca</span>
+      </p>
     </div>
-    <div style="position:absolute;right:-3%;bottom:calc(var(--tinggi-lengkung) * -0.35);width:clamp(180px,26vw,400px);z-index:1" aria-hidden="true">
+    <div class="artikel-hero__tangan" aria-hidden="true">
       <Image src={kamera} alt="" widths={[400, 800]} sizes="(min-width:700px) 26vw, 180px" loading="lazy" />
     </div>
   </Hero>
 
-  <article class="blok blok--naik blok--putih" style="padding-block-end:0" data-pagefind-body>
+  <article class="blok blok--naik blok--putih artikel-blok" data-pagefind-body>
     <meta data-pagefind-meta={`title:${d.judul}`} />
     <meta data-pagefind-filter={`rubrik:${d.rubrik}`} />
     <meta data-pagefind-meta={`tanggal:${tanggalIso(d.tanggal)}`} />
+    {d.foto && (
+      <figure class="bungkus artikel__sampul" transition:name={`foto-${b.id}`}>
+        <Image src={d.foto.src} alt={d.foto.alt} widths={[640, 1000, 1400, 2000]} sizes="(min-width:1300px) 1240px, 92vw" loading="eager" fetchpriority="high" />
+        <figcaption>Foto: {d.foto.kredit}</figcaption>
+      </figure>
+    )}
     <div class="bungkus artikel">
       <div>
         {d.contoh && <p class="catatan-contoh">Ini tulisan contoh untuk menguji tampilan. Isinya bukan berita asli dan tidak masuk mesin pencari.</p>}
-        <p class="artikel__meta meta">
-          Oleh {d.penulis} · <time datetime={tanggalIso(d.tanggal)}>{tanggalPanjang(d.tanggal)}</time>
-          {d.foto && <> · Foto: {d.foto.kredit}</>}
-        </p>
         <div class="artikel__isi">
           <p class="lead-artikel">{d.ringkasan}</p>
           {d.embed && <Embed jenis={d.embed.jenis} url={d.embed.url} judul={d.judul} />}
-          {d.foto && (
-            <figure class="artikel__foto" transition:name={`foto-${b.id}`}>
-              <Image src={d.foto.src} alt={d.foto.alt} widths={[480, 800, 1200]} sizes="(min-width:960px) 760px, 100vw" loading="eager" />
-              <figcaption>Foto: {d.foto.kredit}</figcaption>
-            </figure>
-          )}
           <Content />
 
           {d.koreksi.length > 0 && (
@@ -119,11 +125,19 @@ const teksWa = encodeURIComponent(`${d.judul} ${url}`);
       </aside>
     </div>
 
-    <div class="bungkus" style="padding-bottom:104px" data-pagefind-ignore>
-      <h2 class="judul-seksi" style="margin-bottom:24px">Baca juga</h2>
-      <ul class="baris-berita" role="list">
-        {lainnya.map((x) => <BarisBerita berita={x} tampilTanggal={false} />)}
-      </ul>
-    </div>
   </article>
+
+  {lainnya.length > 0 && (
+    <section class="blok blok--naik blok--kuning" aria-labelledby="h-baca-juga" style="padding-bottom:104px" data-pagefind-ignore>
+      <div class="bungkus">
+        <div class="kepala-seksi">
+          <h2 class="judul-seksi" id="h-baca-juga">Baca juga.</h2>
+          <a class="tombol tombol--garis" href={`/rubrik/${d.rubrik}/`}>Lainnya di {r.nama}</a>
+        </div>
+        <div class="kisi-kartu kisi-kartu--padat">
+          {lainnya.map((x) => <KartuBerita berita={x} />)}
+        </div>
+      </div>
+    </section>
+  )}
 </Base>

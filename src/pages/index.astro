@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Stiker from '../components/Stiker.astro';
-import BarisBerita from '../components/BarisBerita.astro';
+import KartuBerita from '../components/KartuBerita.astro';
+import { Image as Gambar } from 'astro:assets';
+import pensil from '../assets/foto/pensil-strip.jpg';
 import { situs, oprec, meja } from '../config';
 import { semuaBerita } from '../lib/berita';
 import { daftarRubrik, rubrik } from '../lib/rubrik';
@@ -16,7 +18,9 @@ import '../styles/beranda.css';
 
 const semua = await semuaBerita();
 const terbaru = semua[0];
-const berikutnya = semua.slice(1, 5);
+const berikutnya = semua.slice(1, 7);
+const dariPertanyaan = semua.filter((b) => b.data.pertanyaan).slice(0, 4);
+const terakhir = (id: string) => semua.find((b) => b.data.rubrik === id);
 const jumlah = (id: string) => semua.filter((b) => b.data.rubrik === id).length;
 
 // Pertanyaan siswa dari brand book dan mockup. Posisi: persen dari hero (desktop) dan (seluler).
@@ -108,32 +112,65 @@ const d = terbaru?.data;
 
     {berikutnya.length > 0 && (
       <div class="bungkus jejak-bawah">
-        <h2 class="judul-seksi">Baru terbit.</h2>
-        <ul class="baris-berita" role="list">
-          {berikutnya.map((b) => <BarisBerita berita={b} />)}
-        </ul>
-        <p style="margin-top:28px"><a class="tombol tombol--garis" href="/arsip/">Cari di arsip</a></p>
+        <div class="kepala-seksi">
+          <h2 class="judul-seksi">Baru terbit.</h2>
+          <a class="tombol tombol--garis" href="/berita/">Semua berita</a>
+        </div>
+        <div class="kisi-kartu kisi-kartu--padat">
+          {berikutnya.map((b) => <KartuBerita berita={b} />)}
+        </div>
       </div>
     )}
 
     <div class="bungkus jejak-bawah">
-      <h2 class="judul-seksi">Mau baca apa?</h2>
-      <ul class="rubrik-daftar" role="list">
-        {daftarRubrik.map((r) => (
-          <li>
-            <a class="rubrik-baris" href={`/rubrik/${r.id}/`}>
-              <span>
-                <span class="rubrik-baris__nama">{r.nama}</span>
-                <span class="rubrik-baris__jumlah">{jumlah(r.id)} tulisan</span>
-              </span>
-              <span class="rubrik-baris__isi">{r.isi}</span>
-              <Stiker warna={r.id} lurus kecil>{r.tanya}</Stiker>
-            </a>
-          </li>
-        ))}
+      <div class="kepala-seksi">
+        <h2 class="judul-seksi">Mau baca apa?</h2>
+        <p class="lead">Enam rubrik, enam warna. Stiker hijau selalu Pelajar, merah selalu Video.</p>
+      </div>
+      <ul class="ubin-rubrik" role="list">
+        {daftarRubrik.map((r) => {
+          const akhir = terakhir(r.id);
+          return (
+            <li>
+              <a class:list={['ubin', `ubin--${r.id}`]} href={`/rubrik/${r.id}/`}>
+                <span class="ubin__atas">
+                  <span class="ubin__nama">{r.nama}</span>
+                  <span class="ubin__jumlah">{jumlah(r.id)} tulisan</span>
+                </span>
+                <Stiker warna={r.id === 'duluh' ? 'navy' : 'putih'} miring={-5} class="ubin__tanya">{r.tanya}</Stiker>
+                <span class="ubin__isi">{akhir ? <>Terbaru: <b>{akhir.data.judul}</b></> : r.isi}</span>
+                {r.id === 'karya' && <Gambar class="ubin__gambar" src={pensil} alt="" widths={[320, 640]} sizes="320px" loading="lazy" />}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>
+
+  {dariPertanyaan.length > 0 && (
+    <section class="blok blok--naik blok--langit tanya-blok" aria-labelledby="h-tanya">
+      <div class="bungkus tanya">
+        <div class="tanya__teks">
+          <h2 class="judul-seksi" id="h-tanya">Pertanyaanmu bisa jadi berita.</h2>
+          <p class="lead">Semua liputan di sini mulai dari pertanyaan siswa. Ada yang bikin kamu penasaran? Kirim ke kami.</p>
+          <div class="tombol-baris">
+            <a class="tombol tombol--kuning" href={situs.instagram.url} rel="noopener">DM @{situs.instagram.nama}</a>
+          </div>
+        </div>
+        <ol class="tanya__daftar" role="list">
+          {dariPertanyaan.map((b, i) => (
+            <li>
+              <a href={`/berita/${b.id}/`}>
+                <Stiker warna={b.data.rubrik} miring={[-6, 4, -3, 6][i]} class="tanya__stiker">{b.data.pertanyaan}</Stiker>
+                <span class="tanya__jawab"><span class="meta">Jadi berita</span><b>{b.data.judul}</b></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="blok blok--naik blok--navy gabung-blok" aria-labelledby="h-gabung" style="padding-bottom: 36px">
     <div class="bungkus">

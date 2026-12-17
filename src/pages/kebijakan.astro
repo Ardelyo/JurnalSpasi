@@ -3,13 +3,19 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import { situs, oprec, tenggat } from '../config';
 const daftarIsi = [
-  ['redaksi', 'Kebijakan redaksi'],
-  ['koreksi', 'Koreksi dan hak jawab'],
-  ['foto-privasi', 'Foto dan privasi'],
-  ['data-oprec', 'Data pendaftar dan pelapor'],
-  ['komentar', 'Komentar'],
-  ['pembaca', 'Data pembaca'],
-  ['lisensi', 'Lisensi dan kredit'],
+  ['redaksi', 'Kebijakan redaksi', 'pelajar'],
+  ['koreksi', 'Koreksi dan hak jawab', 'news'],
+  ['foto-privasi', 'Foto dan privasi', 'karya'],
+  ['data-oprec', 'Data pendaftar dan pelapor', 'podcast'],
+  ['komentar', 'Komentar', 'video'],
+  ['pembaca', 'Data pembaca', 'langit'],
+  ['lisensi', 'Lisensi dan kredit', 'navy'],
+];
+const janji = [
+  ['Tanpa akun', 'Membaca tidak perlu daftar atau masuk.', 'pelajar'],
+  ['Tanpa cookie pelacak', 'Kami tidak mengikuti kamu ke situs lain.', 'news'],
+  ['Wajah hanya dengan izin', 'Izin tertulis orang tua, dan bisa dicabut.', 'karya'],
+  ['Salah? Diperbaiki terang-terangan', 'Catatan koreksi bertanggal di bawah berita.', 'podcast'],
 ];
 ---
 <Base
@@ -29,11 +35,22 @@ const daftarIsi = [
       {!situs.kebijakanDisetujui && (
         <p class="catatan-draf">Draf: kebijakan ini sedang menunggu persetujuan kepala sekolah dan pembina. Isinya bisa berubah sebelum rilis.</p>
       )}
-      <nav aria-label="Isi halaman" class="filter" style="margin-bottom:48px">
-        {daftarIsi.map(([id, nama]) => <a class="stiker stiker--putih stiker--lurus" href={`#${id}`}>{nama}</a>)}
+      <h2 class="judul-seksi" id="h-ringkas">Ringkasnya.</h2>
+      <ul class="janji" role="list" aria-labelledby="h-ringkas">
+        {janji.map(([judul, isi, w]) => (
+          <li class={`janji__kartu janji__kartu--${w}`}><b>{judul}</b><span>{isi}</span></li>
+        ))}
+      </ul>
+
+      <div class="kebijakan">
+      <nav aria-label="Isi halaman" class="kebijakan__isi">
+        <p>Isi halaman</p>
+        <ol role="list">
+          {daftarIsi.map(([id, nama, w]) => <li><a href={`#${id}`}><i class={`titik titik--${w}`} />{nama}</a></li>)}
+        </ol>
       </nav>
 
-      <div class="prosa">
+      <div class="prosa kebijakan__kertas">
         {situs.kebijakanBerlakuSejak && <p><strong>Berlaku sejak {situs.kebijakanBerlakuSejak}.</strong></p>}
 
         <h2 id="redaksi">Kebijakan redaksi</h2>
@@ -84,6 +101,80 @@ const daftarIsi = [
         <p>Foto dan musik hanya dari sumber berlisensi bebas atau karya tim sendiri. Kredit ditulis di setiap berita.{situs.fotoContoh ? ' Foto contoh yang saat ini dipakai berlisensi CC0, dan akan diganti dengan foto tim.' : ''}</p>
         <p>Menemukan sesuatu yang tidak sesuai dengan kebijakan ini? <a href="/koreksi/">Beri tahu kami</a>.</p>
       </div>
+      </div>
     </div>
   </section>
 </Base>
+
+<style is:global>
+  .janji {
+    list-style: none;
+    margin: 32px 0 64px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .janji__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 22px 24px;
+    border: var(--garis);
+    border-radius: 24px;
+    box-shadow: 5px 5px 0 var(--navy);
+    background: var(--w);
+    color: var(--navy);
+  }
+  .janji__kartu b { font-size: 24px; font-weight: 900; line-height: 1.02; letter-spacing: -0.025em; }
+  .janji__kartu span { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .janji__kartu--pelajar { --w: var(--pelajar); }
+  .janji__kartu--news { --w: var(--news); }
+  .janji__kartu--karya { --w: var(--karya); color: var(--putih); }
+  .janji__kartu--podcast { --w: var(--podcast); }
+  @media (min-width: 640px) { .janji { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) {
+    .janji { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .janji__kartu:nth-child(even) { transform: translateY(14px); }
+  }
+
+  .kebijakan { display: grid; gap: 28px; align-items: start; }
+  .kebijakan__isi p { margin: 0 0 12px; font-size: 15px; font-weight: 800; }
+  .kebijakan__isi ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .kebijakan__isi a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--putih);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .kebijakan__isi a:hover { background: var(--navy); color: var(--putih); }
+  .titik { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--t); border: 2px solid var(--navy); }
+  .titik--pelajar { --t: var(--pelajar); }
+  .titik--news { --t: var(--news); }
+  .titik--karya { --t: var(--karya); }
+  .titik--podcast { --t: var(--podcast); }
+  .titik--video { --t: var(--video); }
+  .titik--langit { --t: var(--langit); }
+  .titik--navy { --t: var(--navy); }
+  .kebijakan__kertas {
+    background: var(--putih);
+    border: var(--garis);
+    border-radius: 28px;
+    padding: clamp(24px, 4vw, 56px);
+    box-shadow: 8px 8px 0 var(--navy);
+  }
+  .kebijakan__kertas > h2:first-child, .kebijakan__kertas > p:first-child + h2 { margin-top: 0; }
+  .kebijakan__kertas h2 { scroll-margin-top: 32px; }
+  @media (min-width: 1000px) {
+    .kebijakan { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
+    .kebijakan__isi { position: sticky; top: 32px; }
+    .kebijakan__isi ol { flex-direction: column; }
+    .kebijakan__isi a { border-radius: 14px; padding: 11px 16px; }
+    .kebijakan__kertas { max-width: calc(var(--baca) + 112px); }
+  }
+</style>

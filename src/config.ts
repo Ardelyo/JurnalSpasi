@@ -41,11 +41,11 @@ export const oprec = {
 export const tenggat = { koreksi: 3, hapus: 1, hakJawab: 3 } as const;
 
 export const meja = [
-  { nama: 'Reporter', warna: 'pelajar', kerja: 'Cari cerita, wawancara, dan tulis beritanya.' },
-  { nama: 'Foto dan video', warna: 'video', kerja: 'Ambil gambar liputan dan susun jadi video pendek.' },
-  { nama: 'Desain', warna: 'duluh', kerja: 'Buat poster dan carousel untuk berita.' },
-  { nama: 'Podcast', warna: 'podcast', kerja: 'Siapkan pertanyaan, rekam, lalu sunting suaranya.' },
-  { nama: 'Mading', warna: 'putih', kerja: 'Isi dan rawat majalah dinding sekolah.' },
+  { nama: 'Reporter', warna: 'pelajar', kerja: 'Cari cerita, wawancara, dan tulis beritanya.', cocok: 'Suka nanya dan betah ngobrol.' },
+  { nama: 'Foto dan video', warna: 'video', kerja: 'Ambil gambar liputan dan susun jadi video pendek.', cocok: 'Suka motret atau ngedit di HP.' },
+  { nama: 'Desain', warna: 'duluh', kerja: 'Buat poster dan carousel untuk berita.', cocok: 'Suka main warna dan huruf.' },
+  { nama: 'Podcast', warna: 'podcast', kerja: 'Siapkan pertanyaan, rekam, lalu sunting suaranya.', cocok: 'Suka ngobrol dan dengerin cerita.' },
+  { nama: 'Mading', warna: 'putih', kerja: 'Isi dan rawat majalah dinding sekolah.', cocok: 'Suka bikin yang dilihat satu sekolah.' },
 ] as const;
 
 export const formulir = {

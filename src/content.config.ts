@@ -19,6 +19,8 @@ const berita = defineCollection({
         penulis: z.string().min(2).max(30),
         tanggal: z.coerce.date(),
         ringkasan: z.string().min(20).max(220),
+        /** Pertanyaan pembaca yang memicu liputan ini ("Kamu nanya, kami liput"). Tampil sebagai stiker. */
+        pertanyaan: z.string().min(4).max(34).optional(),
         foto: z
           .object({
             src: image(),

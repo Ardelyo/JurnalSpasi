@@ -4,6 +4,7 @@ rubrik: duluh
 penulis: "Redaksi SPASI"
 tanggal: 2026-10-28
 ringkasan: "Contoh cerita lama: guru bercerita tentang presentasi pertama mereka dan apa yang mereka pelajari."
+pertanyaan: "Guru bisa grogi juga?"
 sumber:
   - nama: "Sumber contoh 1"
     jabatan: "Guru contoh"

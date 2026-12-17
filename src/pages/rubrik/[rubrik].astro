@@ -14,6 +14,7 @@ const daftar = (await beritaRubrik(r.id)).slice(0, 30);
   deskripsi={`${r.isi} Rubrik ${r.nama} di Jurnal SPASI, SMPN 20 Bandung.`}
   isi={`${r.isi} Format: ${r.format}.`}
   stikerHero={{ nama: r.nama, warna: r.id }}
+  hiasan={[{ t: r.tanya, w: r.id }, { t: `${daftar.length} tulisan`, w: 'putih' }, { t: r.format, w: 'navy' }]}
   daftar={daftar}
   rubrikAktif={r.id}
   kosongKhusus={r.id === 'karya' ? 'Cara kirim karya' : undefined}

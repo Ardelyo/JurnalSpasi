@@ -23,7 +23,7 @@ const semua = await semuaBerita();
   <section class="blok blok--naik blok--kuning" style="padding-bottom:96px">
     <div class="bungkus" id="arsip" data-arsip>
       <nav class="filter" aria-label="Pilih rubrik">
-        <Stiker href="/berita/" lurus warna="navy" data-filter-rubrik="" aria-current="true">Semua</Stiker>
+        <Stiker href="/berita/" lurus warna="putih" data-filter-rubrik="" aria-current="true">Semua</Stiker>
         {daftarRubrik.map((r) => <Stiker href={`/rubrik/${r.id}/`} lurus warna={r.id} data-filter-rubrik={r.id} aria-current="false">{r.nama}</Stiker>)}
       </nav>
 

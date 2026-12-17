@@ -4,10 +4,11 @@ rubrik: pelajar
 penulis: "Redaksi SPASI"
 tanggal: 2026-11-20
 ringkasan: "Contoh liputan data sederhana: stopwatch, tiga hari, dan satu pertanyaan dari siswa."
+pertanyaan: "Kantin kok lama banget?"
 foto:
-  src: ../../assets/foto/catatan.jpg
-  alt: "Tangan menulis daftar periksa di buku catatan kotak-kotak"
-  kredit: "Foto contoh CC0"
+  src: ../../assets/foto/kantin.jpg
+  alt: "Gorengan hangat di atas kertas minyak, ditemani acar sayur dan cabai hijau"
+  kredit: "Foto contoh CC0, Mehraz Morshed"
 izinFoto: tanpa-wajah
 sumber:
   - nama: "Sumber contoh 1"

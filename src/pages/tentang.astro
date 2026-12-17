@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import kamera from '../assets/foto/kamera.png';
 import Hero from '../components/Hero.astro';
 import Stiker from '../components/Stiker.astro';
 import { situs, tenggat } from '../config';
@@ -26,7 +28,7 @@ const langkah = [
   deskripsi={`Jurnal SPASI (Perspektif dan Edukasi) adalah media jurnalistik siswa ${situs.sekolah} sejak ${situs.sejak}. Siapa kami, cara kerja redaksi, dan siapa yang memutuskan.`}
   kakiBersambung
 >
-  <Hero kelas="hero--halaman">
+  <Hero kelas="hero--halaman hero--daftar">
     <div class="bungkus">
       <h1 class="display judul-kuning">Siapa di balik SPASI?</h1>
       <p class="lead" style="margin-top:24px">
@@ -34,15 +36,21 @@ const langkah = [
         bagian dari <a href={situs.instagramSekolah.url} rel="noopener">@{situs.instagramSekolah.nama}</a>.
       </p>
     </div>
+    <Stiker warna="kuning" miring={-6} class="s-daftar" aria-hidden="true" style="--x:66%;--y:30%">Sejak {situs.sejak}</Stiker>
+    <Stiker warna="putih" miring={5} class="s-daftar" aria-hidden="true" style="--x:76%;--y:44%">Perspektif dan Edukasi</Stiker>
+    <Stiker warna="karya" miring={-3} class="s-daftar" aria-hidden="true" style="--x:68%;--y:58%">Ditulis siswa</Stiker>
+    <div class="artikel-hero__tangan" aria-hidden="true">
+      <Image src={kamera} alt="" widths={[400, 800]} sizes="(min-width:700px) 26vw, 180px" loading="eager" />
+    </div>
   </Hero>
 
   <section class="blok blok--naik blok--putih" aria-labelledby="h-nilai">
     <div class="bungkus">
       <h2 class="judul-seksi" id="h-nilai">Tiga hal yang kami pegang.</h2>
       <div class="nilai" style="margin-top:44px">
-        <div><h3>Akurat.</h3><p>Cek dulu. Tiap berita punya minimal dua sumber, dan kutipan dikonfirmasi ke narasumber.</p></div>
-        <div><h3>Terbuka.</h3><p>Siapa pun boleh tanya. Pertanyaanmu bisa jadi berita, dan koreksi selalu diterima.</p></div>
-        <div><h3>Hangat.</h3><p>Melindungi teman. Penulis memakai nama panggilan, dan foto wajah hanya dengan izin tertulis.</p></div>
+        <div class="nilai__kartu nilai__kartu--pelajar"><Stiker warna="putih" kecil miring={-4}>Cek dulu</Stiker><h3>Akurat.</h3><p>Tiap berita punya minimal dua sumber, dan kutipan dikonfirmasi ke narasumber.</p></div>
+        <div class="nilai__kartu nilai__kartu--news"><Stiker warna="putih" kecil miring={3}>Boleh tanya</Stiker><h3>Terbuka.</h3><p>Pertanyaanmu bisa jadi berita, dan koreksi selalu diterima.</p></div>
+        <div class="nilai__kartu nilai__kartu--karya"><Stiker warna="putih" kecil miring={-3}>Jaga teman</Stiker><h3>Hangat.</h3><p>Penulis memakai nama panggilan, dan foto wajah hanya dengan izin tertulis.</p></div>
       </div>
     </div>
   </section>
@@ -63,13 +71,13 @@ const langkah = [
   <section class="blok blok--naik blok--putih" aria-labelledby="h-rubrik">
     <div class="bungkus">
       <h2 class="judul-seksi" id="h-rubrik">Enam rubrik.</h2>
-      <ul class="rubrik-daftar" role="list" style="margin-top:36px;border-top:var(--garis)">
+      <ul class="ubin-rubrik" role="list" style="margin-top:40px">
         {daftarRubrik.map((r) => (
-          <li style="border-bottom:var(--garis)">
-            <a class="rubrik-baris" href={`/rubrik/${r.id}/`}>
-              <span class="rubrik-baris__nama" style="font-size:clamp(32px,6vw,52px)">{r.judul}</span>
-              <span class="rubrik-baris__isi">{r.isi}</span>
-              <Stiker warna={r.id} lurus kecil>{r.nama}</Stiker>
+          <li>
+            <a class:list={['ubin', `ubin--${r.id}`]} href={`/rubrik/${r.id}/`} style={r.id === 'duluh' ? 'background:var(--kuning)' : undefined}>
+              <span class="ubin__atas"><span class="ubin__nama">{r.nama}</span></span>
+              <Stiker warna={r.id === 'duluh' ? 'navy' : 'putih'} miring={-5} class="ubin__tanya">{r.tanya}</Stiker>
+              <span class="ubin__isi">{r.isi}</span>
             </a>
           </li>
         ))}
