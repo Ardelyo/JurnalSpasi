@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Stiker from '../../components/Stiker.astro';
+import { semuaBerita } from '../../lib/berita';
+import { daftarRubrik } from '../../lib/rubrik';
+import '../../styles/beranda.css';
+const semua = await semuaBerita();
+---
+<Base judul="Rubrik" deskripsi="Enam rubrik Jurnal SPASI: Pelajar, Duluh, Video, Podcast, Karya, dan News.">
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Enam rubrik.</h1>
+      <p class="lead" style="margin-top:24px">Satu warna selalu berarti satu rubrik. Pilih yang kamu cari.</p>
+    </div>
+  </Hero>
+  <section class="blok blok--naik blok--kuning" style="padding-bottom:96px">
+    <div class="bungkus">
+      <ul class="rubrik-daftar" role="list">
+        {daftarRubrik.map((r) => (
+          <li>
+            <a class="rubrik-baris" href={`/rubrik/${r.id}/`}>
+              <span>
+                <span class="rubrik-baris__nama">{r.judul}</span>
+                <span class="rubrik-baris__jumlah">{semua.filter((b) => b.data.rubrik === r.id).length} tulisan · {r.format}</span>
+              </span>
+              <span class="rubrik-baris__isi">{r.isi}</span>
+              <Stiker warna={r.id} lurus kecil>{r.nama}</Stiker>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

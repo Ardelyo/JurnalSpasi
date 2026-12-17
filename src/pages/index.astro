@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+import BarisBerita from '../components/BarisBerita.astro';
+import { situs, oprec, meja } from '../config';
+import { semuaBerita } from '../lib/berita';
+import { daftarRubrik, rubrik } from '../lib/rubrik';
+import { tanggalPanjang } from '../lib/format';
+import langit from '../assets/foto/langit.jpg';
+import ponsel from '../assets/foto/ponsel.png';
+import kamera from '../assets/foto/kamera.png';
+import damai from '../assets/foto/tangan-damai.png';
+import '../styles/beranda.css';
+
+const semua = await semuaBerita();
+const terbaru = semua[0];
+const berikutnya = semua.slice(1, 5);
+const jumlah = (id: string) => semua.filter((b) => b.data.rubrik === id).length;
+
+// Pertanyaan siswa dari brand book dan mockup. Posisi: persen dari hero (desktop) dan (seluler).
+const stiker = [
+  { t: 'Kantin naik?', w: 'video', x: '3%', y: '17%', mx: '4%', my: '58%', r: -8 },
+  { t: 'Lapangan banjir lagi', w: 'putih', x: '7%', y: '27%', mx: '6%', my: '48%', r: 5, lebar: true },
+  { t: 'Class meeting kapan?', w: 'pelajar', x: '2.5%', y: '40%', mx: '8%', my: '68%', r: -7 },
+  { t: 'OMG juara lagi', w: 'karya', x: '10%', y: '50%', r: 9, desktop: true },
+  { t: 'Guru favorit?', w: 'putih', x: '29%', y: '63%', r: -6, desktop: true, lebar: true },
+  { t: 'Boleh wawancara, Bu?', w: 'kuning', x: '78%', y: '17%', r: 6, desktop: true },
+  { t: 'Podcast baru', w: 'podcast', x: '81%', y: '27%', r: -7, desktop: true },
+  { t: 'Ekskul apa yang seru?', w: 'putih', x: '79%', y: '38%', r: 8, desktop: true },
+  { t: 'Mading bulan ini', w: 'pelajar', x: '75%', y: '49%', r: -9, desktop: true, lebar: true },
+  { t: 'Kok gitu?', w: 'video', x: '66%', y: '66%', r: 8, desktop: true },
+];
+
+const d = terbaru?.data;
+---
+<Base kakiBersambung>
+  <Hero kelas="hero--beranda">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">
+        <span class="baris-judul"><span style="--i:0">Kamu nanya,</span></span>
+        <span class="baris-judul"><span style="--i:1">kami liput.</span></span>
+      </h1>
+    </div>
+
+    {stiker.map((s, i) => (
+      <Stiker
+        warna={s.w}
+        miring={s.r}
+        class:list={['s-hero', 'intro-stiker', { 's-hero--desktop': s.desktop, 's-hero--lebar': s.lebar }]}
+        aria-hidden="true"
+        style={`--x:${s.x};--y:${s.y};--mx:${s.mx ?? '0'};--my:${s.my ?? '0'};--i:${i}`}
+      >{s.t}</Stiker>
+    ))}
+
+    <div class="tangan tangan--damai intro-tangan" style="--i:1" aria-hidden="true">
+      <Image src={damai} alt="" widths={[260, 520]} sizes="(min-width:700px) 17vw, 0px" loading="eager" />
+    </div>
+    <div class="tangan tangan--ponsel ponsel intro-tangan" style="--i:0">
+      <Image src={ponsel} alt="Tangan memegang ponsel yang menampilkan berita terbaru SPASI" widths={[480, 640, 1100]} sizes="(min-width:700px) 43vw, 150vw" loading="eager" />
+      {d && (
+        <div class="ponsel__layar" aria-hidden="true">
+          <div class="ponsel__kartu">
+            <b>spasi</b>
+            <p>{d.judul}</p>
+            <i>{d.foto ? <Image src={d.foto.src} alt="" widths={[160, 320]} sizes="120px" loading="eager" /> : null}</i>
+          </div>
+        </div>
+      )}
+    </div>
+    <div class="tangan tangan--kamera intro-tangan" style="--i:2" aria-hidden="true">
+      <Image src={kamera} alt="" widths={[450, 900]} sizes="(min-width:700px) 30vw, 0px" loading="eager" />
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" aria-labelledby="h-baca">
+    <div class="bungkus terbaru">
+      <div class="terbaru__teks">
+        <h2 class="judul-seksi" id="h-baca">Baca dulu,<br />baru percaya.</h2>
+        <p class="lead">{situs.deskripsi}</p>
+        <div class="tombol-baris">
+          <a class="tombol" href="/berita/">Baca berita terbaru</a>
+          <a class="tombol tombol--garis" href={situs.instagram.url} rel="noopener">@{situs.instagram.nama}</a>
+        </div>
+      </div>
+
+      {d ? (
+        <div class="kartu-terbaru">
+          <a class="kartu-terbaru__isi" href={`/berita/${terbaru.id}/`}>
+            <div class="kartu-terbaru__foto" transition:name={`foto-${terbaru.id}`}>
+              {d.foto
+                ? <Image src={d.foto.src} alt={d.foto.alt} widths={[360, 720]} sizes="(min-width:960px) 320px, 380px" loading="lazy" />
+                : <Image src={langit} alt="" widths={[360, 720]} sizes="(min-width:960px) 320px, 380px" loading="lazy" />}
+              <Stiker warna={d.rubrik} lurus kecil>{rubrik[d.rubrik].nama}</Stiker>
+            </div>
+            <h3 class="kartu-terbaru__judul judul-berita">{d.judul}</h3>
+            <p class="kartu-terbaru__meta meta">Oleh {d.penulis}, {tanggalPanjang(d.tanggal)}</p>
+          </a>
+          <Stiker warna="karya" miring={-6} class="s-lepas-1" aria-hidden="true">Sumbernya siapa?</Stiker>
+          <Stiker warna="pelajar" miring={7} class="s-lepas-2">Dicek ke {d.sumber.length} sumber</Stiker>
+          <Stiker warna="putih" miring={-4} class="s-lepas-3" href={`/koreksi/?berita=${terbaru.id}`}>Ada salah? Kami koreksi</Stiker>
+        </div>
+      ) : (
+        <p class="kosong">Belum ada tulisan di sini. Mau jadi yang pertama?</p>
+      )}
+    </div>
+
+    {berikutnya.length > 0 && (
+      <div class="bungkus jejak-bawah">
+        <h2 class="judul-seksi">Baru terbit.</h2>
+        <ul class="baris-berita" role="list">
+          {berikutnya.map((b) => <BarisBerita berita={b} />)}
+        </ul>
+        <p style="margin-top:28px"><a class="tombol tombol--garis" href="/arsip/">Cari di arsip</a></p>
+      </div>
+    )}
+
+    <div class="bungkus jejak-bawah">
+      <h2 class="judul-seksi">Mau baca apa?</h2>
+      <ul class="rubrik-daftar" role="list">
+        {daftarRubrik.map((r) => (
+          <li>
+            <a class="rubrik-baris" href={`/rubrik/${r.id}/`}>
+              <span>
+                <span class="rubrik-baris__nama">{r.nama}</span>
+                <span class="rubrik-baris__jumlah">{jumlah(r.id)} tulisan</span>
+              </span>
+              <span class="rubrik-baris__isi">{r.isi}</span>
+              <Stiker warna={r.id} lurus kecil>{r.tanya}</Stiker>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="blok blok--naik blok--navy gabung-blok" aria-labelledby="h-gabung" style="padding-bottom: 36px">
+    <div class="bungkus">
+      {oprec.buka ? (
+        <>
+          <h2 class="judul-seksi" id="h-gabung">Ada kursi kosong di redaksi.</h2>
+          <div class="gabung-stiker">
+            {meja.map((m, i) => <Stiker warna={m.warna} miring={[-3, 2, -2, 3, -1][i % 5]} lurus={false}>{m.nama}</Stiker>)}
+          </div>
+          <a class="tombol tombol--kuning" href="/gabung/">Daftar OPREC</a>
+        </>
+      ) : (
+        <>
+          <h2 class="judul-seksi" id="h-gabung">Kursi redaksi sedang penuh.</h2>
+          <p class="lead" style="margin:24px auto 32px">Pendaftaran OPREC belum dibuka. Pengumumannya ada di Instagram.</p>
+          <a class="tombol tombol--kuning" href={situs.instagram.url} rel="noopener">Ikuti @{situs.instagram.nama}</a>
+        </>
+      )}
+    </div>
+  </section>
+</Base>

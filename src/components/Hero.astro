@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import langit from '../assets/foto/langit.jpg';
+import Header from './Header.astro';
+interface Props { kelas?: string; }
+const { kelas = '' } = Astro.props;
+---
+<section class:list={['hero', kelas]}>
+  <div class="hero__latar" aria-hidden="true">
+    <Image src={langit} alt="" widths={[640, 1024]} sizes="100vw" loading="eager" fetchpriority="high" decoding="async" quality={70} />
+  </div>
+  <Header />
+  <slot />
+</section>

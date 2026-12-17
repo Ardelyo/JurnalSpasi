@@ -1,0 +1,25 @@
+---
+import { situs } from '../config';
+interface Props { bersambung?: boolean; }
+const { bersambung = false } = Astro.props;
+---
+<footer class:list={['kaki', { 'kaki--lengkung': !bersambung }]}>
+  <div class="bungkus">
+    <div class="kaki__atas">
+      <a href={situs.instagram.url} rel="noopener">@{situs.instagram.nama}</a>
+      <a href={situs.instagramSekolah.url} rel="noopener">Bagian dari @{situs.instagramSekolah.nama}</a>
+      {situs.email ? <a href={`mailto:${situs.email}`}>{situs.email}</a> : <a href="/koreksi/">Kirim koreksi</a>}
+    </div>
+    <nav class="kaki__tautan" aria-label="Tautan bawah">
+      <a href="/koreksi/">Koreksi dan hapus</a>
+      <a href="/kebijakan/">Kebijakan</a>
+      <a href="/tentang/">Tentang</a>
+      <a href="/arsip/">Arsip</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+    <p class="kaki__kecil">
+      Jurnalistik {situs.sekolah}, sejak {situs.sejak}.{situs.fotoContoh ? ' Foto contoh CC0.' : ''}
+    </p>
+  </div>
+  <span class="kaki__spasi" aria-hidden="true">spasi</span>
+</footer>

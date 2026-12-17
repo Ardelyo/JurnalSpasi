@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+import ponsel from '../assets/foto/ponsel.png';
+import { situs, tenggat, formulir } from '../config';
+const proses = [
+  { minta: 'Koreksi fakta', oleh: 'Editor, lalu pembina', hari: tenggat.koreksi, hasil: 'Catatan koreksi bertanggal di bawah berita. Isi lama tidak dihapus diam-diam.' },
+  { minta: 'Hapus foto atau nama', oleh: 'Pembina', hari: tenggat.hapus, hasil: 'Foto atau nama dicabut dari situs. Tidak perlu alasan.' },
+  { minta: 'Hak jawab narasumber', oleh: 'Pemimpin redaksi dan pembina', hari: tenggat.hakJawab, hasil: 'Jawabanmu dimuat, atau kami jelaskan kenapa tidak.' },
+];
+---
+<Base
+  judul="Koreksi dan hapus"
+  deskripsi="Ada yang salah di berita Jurnal SPASI? Kirim koreksi, minta foto atau nama dihapus, atau gunakan hak jawab."
+  kakiBersambung
+>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Ada koreksi? Bilang aja.</h1>
+    </div>
+    <Stiker warna="pelajar" miring={-6} aria-hidden="true" style="position:absolute;right:clamp(14px,8vw,160px);top:clamp(230px,20vw,320px);z-index:3">Dicek ke 2 sumber</Stiker>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" aria-labelledby="h-proses">
+    <div class="bungkus">
+      <h2 class="judul-seksi" id="h-proses">Setelah kamu kirim.</h2>
+      <div class="tabel-gulir" style="margin-top:32px">
+        <table class="tabel">
+          <thead><tr><th scope="col">Kamu minta</th><th scope="col">Yang menangani</th><th scope="col">Kami jawab dalam</th><th scope="col">Hasilnya</th></tr></thead>
+          <tbody>
+            {proses.map((p) => (
+              <tr><th scope="row" style="font-size:19px;border-bottom-width:2px">{p.minta}</th><td>{p.oleh}</td><td>{p.hari} hari sekolah</td><td>{p.hasil}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:28px;font-weight:700;max-width:60ch">
+        Orang tua atau wali boleh meminta foto atau nama anaknya dicabut kapan saja. Baca selengkapnya di <a href="/kebijakan/#foto-privasi">kebijakan foto dan privasi</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="blok blok--naik blok--navy" id="kirim" aria-labelledby="h-kirim" style="padding-bottom:40px">
+    <div class="bungkus dua-kolom">
+      <div>
+        <h2 class="judul-seksi" id="h-kirim">Kirim ke redaksi.</h2>
+        <p class="lead" style="margin-top:28px">Sebut berita dan bagian yang dimaksud. Kontak balik boleh dikosongkan; kalau diisi, hanya dipakai untuk membalas dan dihapus setelah selesai.</p>
+      </div>
+      <form class="form" novalidate data-formulir="koreksi" data-tabel="koreksi" data-url={formulir.supabaseUrl} data-key={formulir.supabaseKey} data-ig={situs.instagram.nama} data-jenis="koreksi">
+        <fieldset class="bidang" data-grup-wajib data-galat="Pilih jenis permintaan dulu, ya.">
+          <legend>Kamu mau apa?</legend>
+          <div class="pilihan">
+            <label><input type="radio" name="jenis" value="koreksi" required checked /><span class="stiker stiker--pelajar stiker--lurus">Koreksi fakta</span></label>
+            <label><input type="radio" name="jenis" value="hapus" /><span class="stiker stiker--karya stiker--lurus">Hapus foto atau nama</span></label>
+            <label><input type="radio" name="jenis" value="hak_jawab" /><span class="stiker stiker--news stiker--lurus">Hak jawab</span></label>
+          </div>
+          <p class="galat-bidang" id="k-jenis-g"></p>
+        </fieldset>
+        <div class="bidang">
+          <label for="k-berita">Berita mana? Tempel tautannya atau tulis judulnya.</label>
+          <input class="isian" id="k-berita" name="berita" required maxlength="300" autocomplete="off" placeholder="Contoh: judul berita" data-galat="Sebut berita yang dimaksud, ya." />
+          <p class="galat-bidang" id="k-berita-g"></p>
+        </div>
+        <div class="bidang">
+          <label for="k-peran">Kamu siapa?</label>
+          <select class="isian" id="k-peran" name="peran">
+            <option value="pembaca">Pembaca</option>
+            <option value="orang_tua">Orang tua atau wali</option>
+            <option value="siswa">Siswa yang disebut</option>
+            <option value="narasumber">Narasumber</option>
+          </select>
+        </div>
+        <div class="bidang">
+          <label for="k-penjelasan">
+            <span data-untuk="koreksi hak_jawab">Apa yang salah, dan apa yang benar?</span>
+            <span data-untuk="hapus" hidden>Ada yang ingin kamu sampaikan? (boleh dikosongkan)</span>
+          </label>
+          <textarea class="isian" id="k-penjelasan" name="penjelasan" required maxlength="1500" placeholder="Tulis singkat dan jelas" data-galat="Jelaskan singkat, ya. Satu atau dua kalimat cukup."></textarea>
+          <p class="galat-bidang" id="k-penjelasan-g"></p>
+        </div>
+        <div class="bidang">
+          <label for="k-kontak">Kontak balik (boleh dikosongkan)</label>
+          <input class="isian" id="k-kontak" name="kontak" maxlength="100" autocomplete="off" placeholder="Surel atau nomor WhatsApp" />
+          <p class="petunjuk">Hanya dipakai untuk membalas, lalu dihapus.</p>
+        </div>
+        <div class="jebakan" aria-hidden="true"><label>Jangan diisi<input type="text" name="situs_web" tabindex="-1" autocomplete="off" /></label></div>
+        <div><button class="tombol tombol--kuning" type="submit">Kirim ke redaksi</button></div>
+        <p class="form__status" role="status" aria-live="polite" data-status></p>
+        <template data-sukses>
+          <div class="form__sukses" tabindex="-1">
+            <h3>Masuk ke redaksi.</h3>
+            <p>Kami balas dalam {tenggat.koreksi} hari sekolah (permintaan hapus: {tenggat.hapus} hari sekolah). Terima kasih sudah memberi tahu.</p>
+          </div>
+        </template>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  /* Label berubah menurut jenis permintaan (data-jenis di formulir). */
+  form[data-jenis='hapus'] [data-untuk~='koreksi'],
+  form[data-jenis='hak_jawab'] [data-untuk='hapus'],
+  form[data-jenis='koreksi'] [data-untuk='hapus'] {
+    display: none;
+  }
+  form[data-jenis='hapus'] [data-untuk='hapus'] {
+    display: inline;
+  }
+</style>
+<script>
+  import '../scripts/formulir.ts';
+</script>

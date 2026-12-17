@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+import ponsel from '../assets/foto/ponsel.png';
+import { situs, oprec, meja, formulir } from '../config';
+---
+<Base
+  judul="Gabung SPASI"
+  deskripsi="Daftar OPREC Jurnal SPASI: pilih meja kerja (reporter, foto dan video, desain, podcast, atau mading), isi formulir, dan tunggu pengumuman."
+  kakiBersambung
+>
+  <Hero kelas="hero--halaman hero--gabung">
+    <div class="bungkus" style="text-align:center">
+      <h1 class="display judul-kuning" style="margin-inline:auto;max-width:none;font-size:clamp(52px,9.6vw,136px)">{oprec.buka ? 'Ada kursi kosong di redaksi.' : 'Kursi redaksi sedang penuh.'}</h1>
+    </div>
+    <Stiker warna="putih" miring={-7} aria-hidden="true" style="position:absolute;left:clamp(14px,6vw,120px);top:clamp(300px,24vw,330px);z-index:3">Boleh gabung?</Stiker>
+    <Stiker warna="pelajar" miring={7} aria-hidden="true" style="position:absolute;right:clamp(14px,5vw,100px);top:clamp(320px,27vw,350px);z-index:3">Gak bisa nulis, gimana?</Stiker>
+    <div style="position:absolute;left:50%;bottom:calc(var(--tinggi-lengkung) * -0.25);width:clamp(300px,30vw,440px);transform:translateX(-79.5%);z-index:1" aria-hidden="true">
+      <Image src={ponsel} alt="" widths={[440, 880]} sizes="(min-width:700px) 30vw, 300px" loading="lazy" />
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" aria-labelledby="h-meja">
+    <div class="bungkus">
+      <h2 class="judul-seksi" id="h-meja">Pilih mejamu.</h2>
+      <ul class="rubrik-daftar" role="list" style="margin-top:28px">
+        {meja.map((m) => (
+          <li>
+            <div class="rubrik-baris meja-baris">
+              <span class="rubrik-baris__nama" style="font-size:clamp(40px,7vw,88px)">{m.nama}</span>
+              <span class="lead" style="font-weight:600;max-width:36ch">{m.kerja}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p style="margin-top:24px;font-weight:800">Tahapan: isi formulir, seleksi oleh redaksi, pengumuman di @{situs.instagram.nama}.</p>
+    </div>
+  </section>
+
+  <section class="blok blok--naik blok--navy" id="daftar" aria-labelledby="h-daftar" style="padding-bottom:40px">
+    <div class="bungkus dua-kolom">
+      <div>
+        <h2 class="judul-seksi" id="h-daftar">Daftar<br />OPREC.</h2>
+        {oprec.buka ? (
+          <>
+            <p class="lead" style="margin-top:28px">
+              Isi formulirnya, pilih meja yang kamu mau, ceritakan alasannya.{oprec.tenggat && ` Pendaftaran dibuka sampai ${oprec.tenggat}.`}
+            </p>
+            <p class="meta" style="margin-top:20px;font-weight:600;max-width:46ch;opacity:.9">
+              Kamu masih di bawah 18 tahun, jadi orang tua atau wali perlu mengizinkan. Data pendaftar hanya dibaca panitia OPREC
+              dan dihapus {oprec.hapusSetelahHari} hari setelah seleksi. Kelas dan nama lengkapmu tidak pernah dimuat di situs.
+              Baca <a href="/kebijakan/#data-oprec">kebijakan data</a>.
+            </p>
+          </>
+        ) : (
+          <p class="lead" style="margin-top:28px">Pendaftaran belum dibuka. Ikuti @{situs.instagram.nama} untuk pengumuman berikutnya.</p>
+        )}
+      </div>
+
+      <div>
+        {oprec.buka ? (
+          <form
+            class="form"
+            novalidate
+            data-formulir="oprec"
+            data-tabel="oprec"
+            data-url={formulir.supabaseUrl}
+            data-key={formulir.supabaseKey}
+            data-ig={situs.instagram.nama}
+          >
+            <div class="bidang">
+              <label for="f-nama">Nama panggilan</label>
+              <input class="isian" id="f-nama" name="nama_panggilan" required maxlength="40" autocomplete="nickname" placeholder="Nama kamu" data-galat="Isi nama panggilanmu dulu, ya." />
+              <p class="galat-bidang" id="f-nama-g"></p>
+            </div>
+            <div class="bidang">
+              <label for="f-kelas">Kelas</label>
+              <input class="isian" id="f-kelas" name="kelas" required maxlength="10" autocomplete="off" placeholder="Contoh: 8-C" data-galat="Isi kelasmu, ya. Contoh: 8-C." />
+              <p class="galat-bidang" id="f-kelas-g"></p>
+            </div>
+            <fieldset class="bidang" data-grup-wajib data-galat="Pilih satu meja dulu, ya.">
+              <legend>Meja pilihan</legend>
+              <div class="pilihan">
+                {meja.map((m, i) => (
+                  <label>
+                    <input type="radio" name="meja" value={m.nama} required={i === 0} />
+                    <Stiker warna={m.warna} lurus>{m.nama}</Stiker>
+                  </label>
+                ))}
+              </div>
+              <p class="galat-bidang" id="f-meja-g"></p>
+            </fieldset>
+            <div class="bidang">
+              <label for="f-alasan">Kenapa mau gabung?</label>
+              <textarea class="isian" id="f-alasan" name="alasan" required maxlength="600" placeholder="Ceritakan singkat" data-galat="Ceritakan alasanmu singkat saja, dua kalimat cukup."></textarea>
+              <p class="galat-bidang" id="f-alasan-g"></p>
+            </div>
+            <div class="bidang">
+              <label class="centang">
+                <input type="checkbox" name="izin_orang_tua" required data-galat="Orang tua atau wali perlu mengizinkan dulu, ya." />
+                <span>Orang tua atau wali sudah mengizinkan aku mendaftar.</span>
+              </label>
+              <p class="galat-bidang" id="f-izin-g"></p>
+            </div>
+            <div class="jebakan" aria-hidden="true"><label>Jangan diisi<input type="text" name="situs_web" tabindex="-1" autocomplete="off" /></label></div>
+            <div>
+              <button class="tombol tombol--kuning" type="submit">Kirim pendaftaran</button>
+            </div>
+            <p class="form__status" role="status" aria-live="polite" data-status></p>
+            <template data-sukses>
+              <div class="form__sukses" tabindex="-1">
+                <h3>Pendaftaranmu masuk.</h3>
+                <p>Pengumuman ada di @{situs.instagram.nama}. Terima kasih sudah mau gabung.</p>
+              </div>
+            </template>
+          </form>
+        ) : (
+          <button class="tombol" type="button" disabled aria-disabled="true">Pendaftaran ditutup</button>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .hero--gabung { min-height: clamp(520px, 52vw, 700px); }
+  .meja-baris { grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .meja-baris { grid-template-columns: 1.1fr 1fr; align-items: center; } }
+</style>
+<script>
+  import '../scripts/formulir.ts';
+</script>

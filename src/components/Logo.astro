@@ -1,0 +1,9 @@
+---
+import warna from '../assets/logo/spasi-warna.svg';
+import diLangit from '../assets/logo/spasi-di-langit.svg';
+interface Props { varian?: 'langit' | 'warna'; lebar?: number; }
+const { varian = 'langit', lebar = 132 } = Astro.props;
+const berkas = varian === 'warna' ? warna : diLangit;
+// Rasio dari viewBox 176 x 56.
+---
+<img src={berkas.src} width={lebar} height={Math.round((lebar * 56) / 176)} alt="" decoding="async" />

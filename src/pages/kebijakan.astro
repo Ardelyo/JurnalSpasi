@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { situs, oprec, tenggat } from '../config';
+const daftarIsi = [
+  ['redaksi', 'Kebijakan redaksi'],
+  ['koreksi', 'Koreksi dan hak jawab'],
+  ['foto-privasi', 'Foto dan privasi'],
+  ['data-oprec', 'Data pendaftar dan pelapor'],
+  ['komentar', 'Komentar'],
+  ['pembaca', 'Data pembaca'],
+  ['lisensi', 'Lisensi dan kredit'],
+];
+---
+<Base
+  judul="Kebijakan"
+  deskripsi="Kebijakan redaksi, koreksi, foto dan privasi anak, data pendaftar, dan lisensi Jurnal SPASI."
+  kakiBersambung
+>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Aturan main kami.</h1>
+      <p class="lead" style="margin-top:24px">Ditulis dengan bahasa biasa, supaya siswa, orang tua, dan guru bisa memeriksanya.</p>
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning">
+    <div class="bungkus">
+      {!situs.kebijakanDisetujui && (
+        <p class="catatan-draf">Draf: kebijakan ini sedang menunggu persetujuan kepala sekolah dan pembina. Isinya bisa berubah sebelum rilis.</p>
+      )}
+      <nav aria-label="Isi halaman" class="filter" style="margin-bottom:48px">
+        {daftarIsi.map(([id, nama]) => <a class="stiker stiker--putih stiker--lurus" href={`#${id}`}>{nama}</a>)}
+      </nav>
+
+      <div class="prosa">
+        {situs.kebijakanBerlakuSejak && <p><strong>Berlaku sejak {situs.kebijakanBerlakuSejak}.</strong></p>}
+
+        <h2 id="redaksi">Kebijakan redaksi</h2>
+        <p>{situs.nama} ditulis dan disunting oleh siswa {situs.sekolah}. Keputusan terbit dibagi supaya tidak bergantung pada satu orang.</p>
+        <ul>
+          <li><strong>Pembina</strong> memeriksa risiko dan memberi persetujuan akhir sebelum berita terbit.</li>
+          <li><strong>Pemimpin redaksi</strong> mengatur jadwal terbit dan menjaga kebijakan ini.</li>
+          <li><strong>Editor</strong> mengecek fakta, ejaan, dan judul. Judul maksimal 65 karakter dan harus sesuai isi.</li>
+          <li><strong>Reporter</strong> memakai minimal dua sumber untuk setiap berita dan mengonfirmasi kutipan ke narasumber.</li>
+        </ul>
+        <p>Opini dan contoh diberi label yang jelas. Kami tidak memakai judul pancingan, dan tidak bercanda tentang orang yang diberitakan.</p>
+
+        <h2 id="koreksi">Koreksi dan hak jawab</h2>
+        <p>Berita bisa salah. Kalau itu terjadi, kami memperbaikinya di tempat yang terlihat.</p>
+        <ul>
+          <li><strong>Koreksi fakta:</strong> dijawab dalam {tenggat.koreksi} hari sekolah. Catatan koreksi bertanggal dimuat di bawah berita; isi lama tidak dihapus diam-diam.</li>
+          <li><strong>Permintaan hapus foto atau nama dari orang tua atau wali:</strong> ditangani pembina dalam {tenggat.hapus} hari sekolah, tanpa perlu alasan.</li>
+          <li><strong>Hak jawab narasumber:</strong> dijawab dalam {tenggat.hakJawab} hari sekolah. Jawaban dimuat, atau kami menjelaskan kenapa tidak.</li>
+        </ul>
+        <p><a href="/koreksi/">Kirim koreksi atau permintaan hapus</a>. Tautan ini juga ada di bagian bawah setiap halaman.</p>
+
+        <h2 id="foto-privasi">Foto dan privasi</h2>
+        <p>Semua yang menyangkut siswa di bawah 18 tahun kami perlakukan sebagai data anak: dikumpulkan seminimal mungkin, dengan izin orang tua, dan bisa dicabut.</p>
+        <ul>
+          <li><strong>Nama penulis:</strong> hanya nama panggilan, dengan persetujuan penulis dan orang tuanya.</li>
+          <li><strong>Foto wajah siswa:</strong> hanya dengan izin tertulis orang tua atau wali, bertanggal, dan bisa dicabut kapan saja. Tanpa izin, kami memotret tangan, benda, langit, dan punggung.</li>
+          <li><strong>Tidak pernah dimuat:</strong> kelas, alamat, nomor telepon, dan akun media sosial pribadi siswa.</li>
+          <li><strong>Siswa yang berurusan dengan masalah disiplin atau hukum:</strong> identitasnya tidak dimuat, mengacu pada Pedoman Pemberitaan Ramah Anak dari Dewan Pers.</li>
+        </ul>
+
+        <h2 id="data-oprec">Data pendaftar dan pelapor</h2>
+        <p>Formulir pendaftaran OPREC dan formulir koreksi menyimpan datamu di tempat tertutup. Hanya pembina dan panitia OPREC yang bisa membacanya; tidak ada yang tampil di situs.</p>
+        <ul>
+          <li>Data pendaftar dihapus {oprec.hapusSetelahHari} hari setelah seleksi.</li>
+          <li>Kontak balik di formulir koreksi hanya dipakai untuk membalas, lalu dihapus.</li>
+          <li>Pendaftar wajib memastikan orang tua atau wali sudah mengizinkan.</li>
+          <li>Formulir dilindungi dari spam tanpa teka-teki gambar, dan dibatasi jumlah kirimannya per alamat.</li>
+        </ul>
+        <p>Kalau datamu bocor, kami akan memberi tahu pembina dan pihak yang terdampak secepatnya, dan menjelaskan apa yang terjadi serta apa yang sudah dilakukan.</p>
+
+        <h2 id="komentar">Komentar</h2>
+        <p>Situs ini belum punya kolom komentar. Diskusi tetap berjalan di Instagram <a href={situs.instagram.url} rel="noopener">@{situs.instagram.nama}</a>, tempat moderasinya sudah berjalan. Kalau komentar nanti dibuka, semuanya akan disetujui editor dulu, tanpa nama lengkap, dan ada tombol lapor.</p>
+
+        <h2 id="pembaca">Data pembaca</h2>
+        <p>Membaca berita tidak memerlukan akun. Kami tidak memasang cookie pelacak. Statistik kunjungan memakai alat tanpa cookie yang tidak mengikuti pembaca antarsitus. Video dan podcast baru memuat pihak ketiga setelah kamu menekan tombol putar.</p>
+
+        <h2 id="lisensi">Lisensi dan kredit</h2>
+        <p>Foto dan musik hanya dari sumber berlisensi bebas atau karya tim sendiri. Kredit ditulis di setiap berita.{situs.fotoContoh ? ' Foto contoh yang saat ini dipakai berlisensi CC0, dan akan diganti dengan foto tim.' : ''}</p>
+        <p>Menemukan sesuatu yang tidak sesuai dengan kebijakan ini? <a href="/koreksi/">Beri tahu kami</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

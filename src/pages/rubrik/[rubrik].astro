@@ -1,0 +1,20 @@
+---
+import DaftarBerita from '../../components/DaftarBerita.astro';
+import { beritaRubrik } from '../../lib/berita';
+import { daftarRubrik, RUBRIK_ID } from '../../lib/rubrik';
+export function getStaticPaths() {
+  return daftarRubrik.map((r) => ({ params: { rubrik: r.id }, props: { r } }));
+}
+const { r } = Astro.props;
+const daftar = (await beritaRubrik(r.id)).slice(0, 30);
+---
+<DaftarBerita
+  judul={`${r.judul}.`}
+  judulHalaman={r.judul}
+  deskripsi={`${r.isi} Rubrik ${r.nama} di Jurnal SPASI, SMPN 20 Bandung.`}
+  isi={`${r.isi} Format: ${r.format}.`}
+  stikerHero={{ nama: r.nama, warna: r.id }}
+  daftar={daftar}
+  rubrikAktif={r.id}
+  kosongKhusus={r.id === 'karya' ? 'Cara kirim karya' : undefined}
+/>

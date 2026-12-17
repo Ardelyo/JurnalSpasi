@@ -1,0 +1,99 @@
+# Panduan serah terima Jurnal SPASI
+
+Untuk pengurus berikutnya. Tujuan: situs tetap jalan walau angkatan berganti, dan tidak bergantung pada satu orang atau satu akun pribadi.
+
+## 1. Siapa memegang apa
+
+| Hal | Pemegang | Catatan |
+|---|---|---|
+| Repositori kode | Akun **organisasi** (bukan akun pribadi siswa) | Minimal dua pemilik: pembina dan pemimpin redaksi |
+| Hosting (Cloudflare Pages) | Akun organisasi | Dua orang punya akses pemulihan |
+| Domain | Dibeli atas nama sekolah atau organisasi | Jangan atas nama siswa |
+| Notion | Ruang kerja redaksi | Admin: pembina dan pemimpin redaksi |
+| Supabase | Akun organisasi | Hanya dua orang yang boleh membaca data pendaftar |
+| Surel redaksi | Alamat organisasi | Bukan surel pribadi |
+
+Kunci tidak pernah ditulis di kode. Semuanya di pengaturan hosting (variabel lingkungan) dan dicatat di pengelola kata sandi milik dua pemegang.
+
+## 2. Variabel lingkungan
+
+| Nama | Fungsi | Rahasia? |
+|---|---|---|
+| `SITE_URL` | Domain final (tautan kanonik, RSS, sitemap, gambar OG) | Tidak |
+| `PUBLIC_SUPABASE_URL` | Alamat proyek Supabase | Tidak |
+| `PUBLIC_SUPABASE_ANON_KEY` | Kunci **anon/publishable**. Hanya bisa mengirim, tidak bisa membaca | Tidak (tampil di peramban; aman karena aturan akses di basis data) |
+| `PUBLIC_CF_BEACON_TOKEN` | Cloudflare Web Analytics tanpa cookie (boleh kosong) | Tidak |
+| `NOTION_TOKEN`, `NOTION_DATABASE_ID` | Hanya untuk `sync:notion` | **Ya.** Jangan diberi awalan `PUBLIC_` |
+
+Kunci `service_role` Supabase **tidak boleh** dipakai di situs ini. Jika pernah tertempel di kode atau chat, anggap bocor dan cabut.
+
+## 3. Menyiapkan formulir (Supabase), sekali saja
+
+1. Buat proyek Supabase atas nama organisasi.
+2. Buka SQL Editor, tempel isi `supabase/migrations/0001_formulir.sql`, jalankan.
+3. Salin URL proyek dan kunci anon/publishable ke variabel lingkungan di hosting.
+4. Uji: kirim satu pendaftaran percobaan, lalu cek di Table Editor bahwa barisnya masuk. Dari peramban, membaca tabel harus **ditolak**.
+5. Migrasi sudah menyertakan: kolom dibatasi panjangnya, izin orang tua wajib, batas kiriman per alamat per hari (OPREC 3, koreksi 5; alamat IP tidak disimpan, hanya sidik harian), dan fungsi `hapus_data_lama()`.
+
+Migrasi ini sudah diuji pada Postgres lokal (batas kiriman, constraint, dan penolakan baca oleh peran `anon`), tetapi **belum dijalankan di proyek Supabase sungguhan**.
+
+### Masa simpan data
+
+Data pendaftar dihapus setelah seleksi (bawaan 30 hari; ubah di `src/config.ts` `oprec.hapusSetelahHari` **dan** di fungsi SQL agar sama dengan yang tertulis di halaman Kebijakan). Setelah seleksi: tandai tiap pendaftar `diterima` atau `tidak_lanjut`, lalu jalankan `select public.hapus_data_lama();`. Kontak balik formulir koreksi dikosongkan saat statusnya `selesai` atau `ditolak`.
+
+## 4. Alur terbit berita
+
+1. Reporter menulis di basis data Notion "Berita". Status: Ide, Menulis, Disunting, Cek pembina, **Siap terbit**.
+2. Kolom wajib: Judul (maks. 65), Slug, Rubrik, Penulis (nama panggilan), Tanggal, Ringkasan, Sumber (minimal dua, satu per baris: `Nama | Jabatan`). Bila ada foto: Foto, Alt, Kredit, Izin foto. Opsional: Koreksi (`2026-11-22 | catatan`) dan Embed (URL YouTube, Spotify, atau Instagram).
+3. Pembina memeriksa risiko dan memberi persetujuan akhir, lalu status diubah ke **Siap terbit**.
+4. Jalankan `npm run sync:notion` lalu `npm run build:rilis`. Halaman Notion yang melanggar aturan **dilewati** dan alasannya dicetak, bukan diterbitkan.
+5. Deploy. Setelah terbit, cek halamannya di ponsel.
+
+> **Catatan jujur:** `scripts/sync-notion.mjs` belum diuji terhadap Notion sungguhan. Konversi blok ke Markdown dan pengecekan aturan sudah diuji dengan data tiruan (`npm test`). Coba dengan satu berita percobaan dulu. Blok Notion selain paragraf, judul, daftar, kutipan, kode, dan garis pemisah dilewati; gambar di dalam isi tidak didukung (gunakan kolom Foto agar alt dan izin selalu terisi).
+
+Alternatif tanpa Notion: tulis berkas Markdown langsung di `src/content/berita/`. Lihat contoh di folder itu, dan hapus berkas berawalan `contoh-` sebelum rilis.
+
+## 5. Koreksi dan permintaan hapus
+
+| Permintaan | Ditangani | Tenggat |
+|---|---|---|
+| Koreksi fakta | Editor, lalu pembina | 3 hari sekolah |
+| Hapus foto atau nama | Pembina | 1 hari sekolah |
+| Hak jawab narasumber | Pemimpin redaksi dan pembina | 3 hari sekolah |
+
+- Koreksi fakta: tambahkan entri di `koreksi:` pada berita (tanggal + catatan). **Jangan menghapus isi lama diam-diam.**
+- Hapus foto atau nama: lakukan dulu, tanya alasan belakangan. Setelah deploy, minta orang tua memeriksa. Foto yang sudah dicabut juga dihapus dari `src/assets/`.
+- Cek formulir koreksi di Table Editor Supabase minimal setiap hari sekolah.
+
+## 6. Cadangan
+
+- Kode: ada di repositori; cadangkan juga dengan `git clone --mirror` ke akun organisasi kedua.
+- Notion: ekspor ruang kerja (Settings > Export) tiap akhir semester.
+- Supabase: ekspor tabel ke CSV setelah seleksi, simpan di tempat tertutup sampai masa simpan habis, lalu hapus.
+
+## 7. Jika data bocor
+
+Salin dan isi, lalu simpan tempat semua pengurus bisa menemukannya.
+
+1. **Batasi**: cabut kunci Supabase yang terlibat (Settings > API), ganti kata sandi akun terkait, jeda formulir (`oprec.buka: false` lalu deploy).
+2. **Catat**: kapan diketahui, data apa (OPREC atau koreksi), berapa orang, bagaimana bisa terjadi.
+3. **Beri tahu**: pembina dan kepala sekolah **hari itu juga**; orang tua atau wali dari pendaftar yang datanya terdampak sesegera mungkin, dengan bahasa biasa: apa yang terjadi, data apa, apa yang sudah dilakukan, kontak untuk bertanya.
+4. **Perbaiki**: tutup celahnya, uji ulang, dokumentasikan di sini.
+5. **Tinjau**: apa yang diubah agar tidak terulang.
+
+(Kewajiban hukum pemberitahuan mengikuti UU Pelindungan Data Pribadi dan kebijakan sekolah; minta pihak sekolah memeriksa.)
+
+## 8. Daftar periksa sebelum rilis
+
+Jalankan `node scripts/cek-rilis.mjs --lunak` untuk daftar otomatis, lalu pastikan juga hal-hal yang tidak bisa dicek mesin:
+
+- [ ] Sekolah mengizinkan situs ini terbit dan menunjuk pembina.
+- [ ] Formulir izin orang tua (foto, nama panggilan) sudah ada dan dipakai.
+- [ ] Kebijakan sudah ditinjau pihak sekolah (privasi anak, perlindungan data) lalu `kebijakanDisetujui: true`.
+- [ ] Domain milik organisasi; `SITE_URL` diisi.
+- [ ] Supabase tersambung dan diuji (kirim percobaan, baca dari peramban ditolak).
+- [ ] Semua berita `contoh` dihapus; foto contoh diganti foto tim; email diisi; tenggat OPREC diisi.
+- [ ] Dua orang memegang akses ke repositori, hosting, domain, Notion, Supabase.
+- [ ] `npm run build:rilis` lolos tanpa temuan.
+- [ ] Buka di ponsel sungguhan: beranda, satu berita, formulir OPREC terkirim, formulir koreksi terkirim.
+- [ ] Lighthouse mobile 90+ di beranda dan satu halaman berita.

@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+import BarisBerita from '../components/BarisBerita.astro';
+import damai from '../assets/foto/tangan-damai.png';
+import { semuaBerita } from '../lib/berita';
+import { daftarRubrik } from '../lib/rubrik';
+const semua = await semuaBerita();
+---
+<Base judul="Arsip" deskripsi="Cari berita lama Jurnal SPASI berdasarkan judul, isi, atau rubrik. Setiap berita punya tautan permanen.">
+  <Hero kelas="hero--halaman">
+    <div class="bungkus" style="position:relative">
+      <h1 class="display judul-kuning" style="font-size:clamp(76px,17vw,200px)">Arsip.</h1>
+    </div>
+    <div style="position:absolute;right:6%;bottom:calc(var(--tinggi-lengkung) * -0.2);width:clamp(120px,16vw,230px);z-index:1" aria-hidden="true">
+      <Image src={damai} alt="" widths={[230, 460]} sizes="(min-width:700px) 16vw, 120px" loading="lazy" />
+    </div>
+    <Stiker warna="putih" miring={4} class="s-arsip" aria-hidden="true" style="position:absolute;right:calc(6% + clamp(60px,9vw,130px));top:clamp(110px,16vw,190px);z-index:3">Cari berita lama</Stiker>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" style="padding-bottom:96px">
+    <div class="bungkus" id="arsip" data-arsip>
+      <nav class="filter" aria-label="Pilih rubrik">
+        <Stiker href="/berita/" lurus warna="navy" data-filter-rubrik="" aria-current="true">Semua</Stiker>
+        {daftarRubrik.map((r) => <Stiker href={`/rubrik/${r.id}/`} lurus warna={r.id} data-filter-rubrik={r.id} aria-current="false">{r.nama}</Stiker>)}
+      </nav>
+
+      <form class="cari" role="search" onsubmit="return false" style="display:none" data-cari-form>
+        <label class="sr-only" for="cari">Cari judul atau rubrik</label>
+        <input class="isian" id="cari" type="search" name="q" placeholder="Cari judul atau rubrik" autocomplete="off" enterkeyhint="search" />
+      </form>
+
+      <p class="hasil-info" role="status" aria-live="polite" data-info></p>
+
+      <ul class="baris-berita" role="list" id="arsip-daftar">
+        {semua.map((b) => <BarisBerita berita={b} />)}
+      </ul>
+      {semua.length === 0 && <p class="kosong">Belum ada tulisan di sini. Mau jadi yang pertama?</p>}
+
+      <div class="muat-lagi" hidden data-muat>
+        <button class="tombol" type="button">Muat lebih banyak</button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/arsip.ts';
+</script>

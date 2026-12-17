@@ -1,0 +1,33 @@
+{
+  "name": "jurnal-spasi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Situs berita Jurnal SPASI, media jurnalistik siswa SMPN 20 Bandung.",
+  "scripts": {
+    "dev": "astro dev",
+    "sync:notion": "node scripts/sync-notion.mjs",
+    "build": "astro build && pagefind --site dist --output-subdir pagefind",
+    "build:rilis": "node scripts/cek-rilis.mjs && npm run build && node scripts/cek-build.mjs",
+    "preview": "astro preview",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "cek": "node scripts/cek-build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "astro": "^5.18.2",
+    "rehype-sanitize": "^6.0.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@fontsource/gabarito": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "pagefind": "^1.6.0",
+    "satori": "^0.66.1"
+  }
+}

@@ -1,0 +1,16 @@
+---
+import DaftarBerita from '../../components/DaftarBerita.astro';
+import { semuaBerita, PER_HALAMAN } from '../../lib/berita';
+const semua = await semuaBerita();
+const jumlah = Math.max(1, Math.ceil(semua.length / PER_HALAMAN));
+---
+<DaftarBerita
+  judul="Berita."
+  judulHalaman="Berita"
+  deskripsi="Berita terbaru dari kelas, kantin, sampai lapangan SMPN 20 Bandung."
+  isi="Yang terbaru ada di atas. Mau cari yang lama? Buka arsip."
+  daftar={semua.slice(0, PER_HALAMAN)}
+  halaman={1}
+  jumlahHalaman={jumlah}
+  berikutnya={jumlah > 1 ? '/berita/halaman/2/' : undefined}
+/>

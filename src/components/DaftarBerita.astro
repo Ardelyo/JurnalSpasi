@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Stiker from './Stiker.astro';
+import BarisBerita from './BarisBerita.astro';
+import { daftarRubrik, type RubrikId } from '../lib/rubrik';
+import type { Berita } from '../lib/berita';
+
+interface Props {
+  judul: string;
+  judulHalaman?: string;
+  deskripsi: string;
+  isi?: string;
+  stikerHero?: { nama: string; warna: string };
+  daftar: Berita[];
+  rubrikAktif?: RubrikId;
+  sebelumnya?: string;
+  berikutnya?: string;
+  halaman?: number;
+  jumlahHalaman?: number;
+  kosongKhusus?: string;
+}
+const { judul, judulHalaman, deskripsi, isi, stikerHero, daftar, rubrikAktif, sebelumnya, berikutnya, halaman = 1, jumlahHalaman = 1, kosongKhusus } = Astro.props;
+---
+<Base judul={judulHalaman ?? judul} deskripsi={deskripsi}>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      {stikerHero && <p><span class={`stiker stiker--${stikerHero.warna}`} style="--miring:-4deg;margin-bottom:18px">{stikerHero.nama}</span></p>}
+      <h1 class="display judul-kuning">{judul}</h1>
+      {isi && <p class="lead" style="margin-top:24px">{isi}</p>}
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--kuning" style="padding-bottom:96px">
+    <div class="bungkus">
+      <nav class="filter" aria-label="Pilih rubrik" style="margin-bottom:36px">
+        <Stiker href="/berita/" lurus warna="navy" aria-current={!rubrikAktif ? 'true' : undefined}>Semua</Stiker>
+        {daftarRubrik.map((r) => (
+          <Stiker href={`/rubrik/${r.id}/`} lurus warna={r.id} aria-current={rubrikAktif === r.id ? 'true' : undefined}>{r.nama}</Stiker>
+        ))}
+      </nav>
+
+      {daftar.length > 0 ? (
+        <ul class="baris-berita" role="list">
+          {daftar.map((b) => <BarisBerita berita={b} />)}
+        </ul>
+      ) : (
+        <div>
+          <p class="kosong">Belum ada tulisan di sini. Mau jadi yang pertama?</p>
+          <div class="tombol-baris">
+            <a class="tombol" href="/gabung/">Gabung SPASI</a>
+            {kosongKhusus && <a class="tombol tombol--garis" href="/tentang/">{kosongKhusus}</a>}
+          </div>
+        </div>
+      )}
+
+      {(sebelumnya || berikutnya) && (
+        <nav class="halaman" aria-label="Halaman">
+          {sebelumnya ? <a class="tombol tombol--garis" rel="prev" href={sebelumnya}>Sebelumnya</a> : <span />}
+          <span class="meta" style="align-self:center">Halaman {halaman} dari {jumlahHalaman}</span>
+          {berikutnya ? <a class="tombol" rel="next" href={berikutnya}>Berikutnya</a> : <span />}
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>
