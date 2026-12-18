@@ -1,0 +1,34 @@
+# Memeriksa naskah berstatus "Disunting" dan "Cek pembina" terhadap aturan redaksi,
+# lalu menulis hasilnya ke kolom "Catatan sistem" di Notion. Tidak menerbitkan apa pun.
+#
+# Jalan otomatis tiap hari (sekitar pukul 06.00 WIB) dan bisa dijalankan kapan saja:
+#   tab Actions > "Periksa naskah" > Run workflow.
+# Catatan: GitHub menghentikan jadwal otomatis jika repositori tidak ada aktivitas selama 60 hari;
+# tombol manual tetap bisa dipakai.
+name: Periksa naskah
+
+on:
+  schedule:
+    - cron: '23 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: periksa-naskah
+  cancel-in-progress: false
+
+jobs:
+  periksa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Periksa naskah di Notion
+        run: node scripts/sync-notion.mjs --periksa
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}

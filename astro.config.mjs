@@ -28,6 +28,8 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  // Halaman statis kecil: ambil tautan yang terlihat lebih dulu supaya pindah halaman terasa seketika.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   build: { format: 'directory' },
   devToolbar: { enabled: false },
   integrations: [

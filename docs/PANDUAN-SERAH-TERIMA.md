@@ -46,10 +46,20 @@ Data pendaftar dihapus setelah seleksi (bawaan 30 hari; ubah di `src/config.ts` 
 1. Reporter menulis di basis data Notion "Berita". Status: Ide, Menulis, Disunting, Cek pembina, **Siap terbit**.
 2. Kolom wajib: Judul (maks. 65), Slug, Rubrik, Penulis (nama panggilan), Tanggal, Ringkasan, Sumber (minimal dua, satu per baris: `Nama | Jabatan`). Bila ada foto: Foto, Alt, Kredit, Izin foto. Opsional: Koreksi (`2026-11-22 | catatan`) dan Embed (URL YouTube, Spotify, atau Instagram).
 3. Pembina memeriksa risiko dan memberi persetujuan akhir, lalu status diubah ke **Siap terbit**.
-4. Jalankan `npm run sync:notion` lalu `npm run build:rilis`. Halaman Notion yang melanggar aturan **dilewati** dan alasannya dicetak, bukan diterbitkan.
-5. Deploy. Setelah terbit, cek halamannya di ponsel.
+4. **Terbitkan tanpa terminal:** di GitHub, tab **Actions** > **Terbitkan situs** > **Run workflow** > pilih `main` > **Run workflow**. Langkah itu menarik naskah "Siap terbit" dari Notion, membangun, dan menerbitkan situs (sekitar 3 menit). Naskah yang melanggar aturan **dilewati**; alasannya tertulis di kolom **Catatan sistem** di Notion dan di ringkasan run.
+5. Setelah terbit, cek halamannya di ponsel.
 
-> **Catatan jujur:** `scripts/sync-notion.mjs` belum diuji terhadap Notion sungguhan. Konversi blok ke Markdown dan pengecekan aturan sudah diuji dengan data tiruan (`npm test`). Coba dengan satu berita percobaan dulu. Blok Notion selain paragraf, judul, daftar, kutipan, kode, dan garis pemisah dilewati; gambar di dalam isi tidak didukung (gunakan kolom Foto agar alt dan izin selalu terisi).
+**Periksa sebelum menerbitkan.** Workflow **Periksa naskah** (otomatis tiap hari, atau jalankan manual) memeriksa naskah berstatus *Disunting* dan *Cek pembina* dan menulis hasilnya ke **Catatan sistem**, jadi penulis tahu apa yang kurang sebelum minta persetujuan. Ia tidak menerbitkan apa pun.
+
+**Menurunkan berita.** Berita dari Notion hanya ada di situs selama statusnya *Siap terbit*. Ubah status ke *Cek pembina* atau *Disunting* lalu jalankan **Terbitkan situs** lagi.
+
+**Pengaturan satu kali (Notion dan GitHub):**
+- Basis data Notion perlu dua kolom Teks tambahan: **Catatan sistem** (diisi otomatis, jangan diisi manual) dan **Pertanyaan** (opsional, 4-34 karakter; tampil di stiker "Kamu nanya").
+- Integrasi Notion perlu izin *Read content* dan *Update content*, dan basis datanya dibagikan ke integrasi itu.
+- Di GitHub: Settings > Secrets and variables > Actions > tambahkan `NOTION_TOKEN` dan `NOTION_DATABASE_ID`. Tanpa keduanya situs dibangun dari berkas di repo saja.
+- Jika Notion tidak bisa dihubungi, Terbitkan situs **gagal** (sengaja), supaya situs lama tetap tayang dan bukan situs tanpa berita.
+
+> **Catatan jujur:** `scripts/sync-notion.mjs` belum diuji terhadap Notion sungguhan. Konversi blok ke Markdown, pengecekan aturan, dan seluruh alur (filter status, tulis berkas, tulis balik catatan, gagal saat Notion mati) sudah diuji terhadap peladen Notion **tiruan** (`npm test`). Coba dengan satu berita percobaan dulu. Blok Notion selain paragraf, judul, daftar, kutipan, kode, dan garis pemisah dilewati; gambar di dalam isi tidak didukung (gunakan kolom Foto agar alt dan izin selalu terisi).
 
 Alternatif tanpa Notion: tulis berkas Markdown langsung di `src/content/berita/`. Lihat contoh di folder itu, dan hapus berkas berawalan `contoh-` sebelum rilis.
 

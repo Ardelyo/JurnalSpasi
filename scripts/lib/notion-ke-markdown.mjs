@@ -6,7 +6,8 @@
  *   Judul (title) · Slug (teks) · Rubrik (select) · Penulis (teks) · Tanggal (date) · Ringkasan (teks)
  *   Foto (files) · Alt (teks) · Kredit (teks) · Izin foto (select: tanpa-wajah | izin-tertulis)
  *   Sumber (teks, satu per baris: "Nama | Jabatan") · Koreksi (teks, satu per baris: "2026-11-22 | catatan")
- *   Embed (url) · Status (select; hanya "Siap terbit" yang ditarik)
+ *   Embed (url) · Pertanyaan (teks, opsional, 4-34 karakter) · Status (select; hanya "Siap terbit" yang ditarik)
+ *   Catatan sistem (teks): DITULIS oleh skrip, bukan dibaca; berisi hasil pemeriksaan untuk penulis.
  */
 
 const RUBRIK = ['pelajar', 'duluh', 'video', 'podcast', 'karya', 'news'];
@@ -135,6 +136,7 @@ export function halamanKeFrontmatter(page) {
   const rubrik = teks(page, 'Rubrik').toLowerCase();
   const slug = buatSlug(teks(page, 'Slug') || judul);
   if (!judul) galat.push('Judul kosong.');
+  else if (judul.length < 8) galat.push(`Judul ${judul.length} karakter; minimal 8.`);
   if (judul.length > 65) galat.push(`Judul ${judul.length} karakter; maksimal 65.`);
   if (!RUBRIK.includes(rubrik)) galat.push(`Rubrik "${rubrik}" tidak dikenal. Pilih salah satu: ${RUBRIK.join(', ')}.`);
   if (!slug) galat.push('Slug kosong.');
@@ -148,6 +150,7 @@ export function halamanKeFrontmatter(page) {
       return { nama: nama.trim(), ...(sisa.join('|').trim() ? { jabatan: sisa.join('|').trim() } : {}) };
     });
   if (sumber.length < 2) galat.push('Berita wajib punya minimal dua sumber (satu per baris di kolom Sumber).');
+  if (sumber.some((x) => x.nama.length < 2)) galat.push('Ada sumber tanpa nama. Format tiap baris: Nama | Jabatan.');
 
   const koreksi = teks(page, 'Koreksi')
     .split('\n')
@@ -157,7 +160,7 @@ export function halamanKeFrontmatter(page) {
       const [tgl, ...sisa] = l.split('|');
       return { tanggal: tgl.trim(), catatan: sisa.join('|').trim() };
     });
-  for (const k of koreksi) if (!/^\d{4}-\d{2}-\d{2}$/.test(k.tanggal) || !k.catatan) galat.push(`Baris koreksi tidak valid: "${k.tanggal}|${k.catatan}". Format: 2026-11-22 | catatan.`);
+  for (const k of koreksi) if (!/^\d{4}-\d{2}-\d{2}$/.test(k.tanggal) || k.catatan.length < 5) galat.push(`Baris koreksi tidak valid: "${k.tanggal}|${k.catatan}". Format: 2026-11-22 | catatan.`);
 
   const fm = {
     judul,
@@ -168,8 +171,15 @@ export function halamanKeFrontmatter(page) {
     sumber,
     koreksi,
   };
-  if (!fm.penulis) galat.push('Penulis kosong (pakai nama panggilan).');
-  if (!fm.tanggal) galat.push('Tanggal kosong.');
+  if (fm.penulis.length < 2 || fm.penulis.length > 30) galat.push('Penulis harus 2-30 karakter (pakai nama panggilan).');
+  if (!fm.tanggal || Number.isNaN(Date.parse(fm.tanggal))) galat.push('Tanggal kosong atau tidak valid.');
+  if (fm.ringkasan.length < 20 || fm.ringkasan.length > 220) galat.push(`Ringkasan ${fm.ringkasan.length} karakter; harus 20-220.`);
+
+  const pertanyaan = teks(page, 'Pertanyaan');
+  if (pertanyaan) {
+    if (pertanyaan.length < 4 || pertanyaan.length > 34) galat.push(`Pertanyaan ${pertanyaan.length} karakter; harus 4-34 (tampil di stiker).`);
+    else fm.pertanyaan = pertanyaan;
+  }
 
   const files = prop(page, 'Foto')?.files ?? [];
   const foto = files[0];
@@ -180,7 +190,7 @@ export function halamanKeFrontmatter(page) {
     if (!['tanpa-wajah', 'izin-tertulis'].includes(izin)) galat.push('Foto wajib punya Izin foto: tanpa-wajah atau izin-tertulis.');
     fm.foto = { alt, kredit: teks(page, 'Kredit'), _unduh: foto.file?.url ?? foto.external?.url ?? '' };
     fm.izinFoto = izin;
-    if (!fm.foto.kredit) galat.push('Foto wajib punya Kredit.');
+    if (fm.foto.kredit.length < 2) galat.push('Foto wajib punya Kredit.');
   }
 
   const embedUrl = teks(page, 'Embed');
