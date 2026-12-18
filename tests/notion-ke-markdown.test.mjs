@@ -113,3 +113,17 @@ test('berkas akhir adalah YAML yang sah dan sesuai skema', async () => {
   assert.equal(fm.koreksi[0].catatan, 'Angka di paragraf dua diperbaiki: 12 menit, bukan 21.');
   assert.equal(fm.embed.jenis, 'youtube');
 });
+
+test('pemeriksaan mengikuti skema situs: ringkasan, penulis, judul pendek, pertanyaan, tanggal', () => {
+  const g = (o) => halamanKeFrontmatter(halaman(o)).galat.join(' | ');
+  assert.match(g({ Ringkasan: { rich_text: rt('Terlalu pendek') } }), /Ringkasan 14 karakter; harus 20-220/);
+  assert.match(g({ Ringkasan: { rich_text: rt('x'.repeat(221)) } }), /Ringkasan 221/);
+  assert.match(g({ Penulis: { rich_text: rt('A') } }), /Penulis harus 2-30/);
+  assert.match(g({ Judul: { title: rt('Pendek') } }), /minimal 8/);
+  assert.match(g({ Tanggal: { date: { start: 'bukan-tanggal' } } }), /Tanggal kosong atau tidak valid/);
+  assert.match(g({ Pertanyaan: { rich_text: rt('Hah') } }), /Pertanyaan 3 karakter/);
+  assert.match(g({ Sumber: { rich_text: rt('Bu Rina | Guru\nA') } }), /sumber tanpa nama|minimal dua/);
+  assert.match(g({ Koreksi: { rich_text: rt('2026-11-22 | ya') } }), /Baris koreksi tidak valid/);
+  assert.equal(g({ Pertanyaan: { rich_text: rt('Kenapa antre lama?') } }), '');
+  assert.equal(halamanKeFrontmatter(halaman({ Pertanyaan: { rich_text: rt('Kenapa antre lama?') } })).frontmatter.pertanyaan, 'Kenapa antre lama?');
+});

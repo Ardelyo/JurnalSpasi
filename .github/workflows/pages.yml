@@ -1,6 +1,14 @@
-# Menerbitkan situs ke GitHub Pages setiap kali ada perubahan di main.
-# Pengaturan satu kali: Settings > Pages > Build and deployment > Source: GitHub Actions.
-name: Terbitkan ke GitHub Pages
+# Menerbitkan situs ke GitHub Pages: setiap perubahan di main, DAN setiap kali tombol dijalankan.
+#
+# TOMBOL TERBITKAN (tanpa terminal): tab Actions > "Terbitkan situs" > Run workflow > pilih main > Run.
+# Langkah itu menarik naskah berstatus "Siap terbit" dari Notion, membangun situs, dan menerbitkannya.
+# Alasan naskah yang ditolak muncul di kolom "Catatan sistem" di Notion dan di ringkasan run ini.
+#
+# Pengaturan satu kali:
+#   1. Settings > Pages > Build and deployment > Source: GitHub Actions.
+#   2. Settings > Secrets and variables > Actions: tambahkan NOTION_TOKEN dan NOTION_DATABASE_ID.
+#      Tanpa keduanya, situs dibangun hanya dari berkas di repo (Notion dilewati).
+name: Terbitkan situs
 
 on:
   push:
@@ -30,6 +38,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Tarik naskah "Siap terbit" dari Notion. Gagal bila Notion tidak bisa dihubungi (jangan terbitkan situs tanpa berita Notion).
+      - name: Tarik naskah dari Notion
+        run: npm run sync:notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
       - run: npm test
       - run: npm run build
       - run: node scripts/cek-build.mjs

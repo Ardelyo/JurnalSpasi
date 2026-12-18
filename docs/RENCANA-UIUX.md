@@ -243,9 +243,13 @@ Hanya dibuat bila pembina setuju. Tujuan: pembina tidak membuka Supabase.
 
 **Alternatif hemat (jika pembina tidak mau panel):** pemberitahuan surel + tampilan Supabase yang sudah dirapikan (kolom dan filter tersimpan). Lebih murah, tapi pembina tetap membuka basis data.
 
-### 5.5 Pratinjau ✚
+### 5.5 Pratinjau ✚ (DITUNDA)
 
-Tarik berita berstatus "Cek pembina" ke build pratinjau di alamat yang tidak diindeks (`noindex`) dan dilindungi sandi. Dipakai pembina dan editor sebelum menekan Terbitkan.
+Tujuan awal: pembina melihat berita "Cek pembina" di situs sebelum menekan Terbitkan.
+
+**Kenapa ditunda:** GitHub Pages hanya punya satu alamat publik dan tidak bisa dilindungi sandi. Pratinjau di sana berarti naskah yang belum disetujui terbuka untuk siapa saja yang menebak alamatnya. Pratinjau yang aman butuh Cloudflare Pages (deploy pratinjau per cabang plus Cloudflare Access), jadi dikerjakan setelah hosting pindah.
+
+**Yang dikerjakan di Fase 1 sebagai gantinya:** workflow **Periksa naskah** menulis hasil pemeriksaan ke kolom "Catatan sistem" di Notion untuk naskah *Disunting* dan *Cek pembina* (✔ dibangun). Pembina melihat apakah naskah lolos aturan; tampilan akhir dicek setelah terbit di halaman berita, dan berita bisa diturunkan dengan mengubah status.
 
 ---
 
