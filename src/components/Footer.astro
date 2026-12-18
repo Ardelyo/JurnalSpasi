@@ -9,7 +9,7 @@ const { bersambung = false } = Astro.props;
     <div class="kaki__atas">
       <a href={situs.instagram.url} rel="noopener">@{situs.instagram.nama}</a>
       <a href={situs.instagramSekolah.url} rel="noopener">Bagian dari @{situs.instagramSekolah.nama}</a>
-      {situs.email ? <a href={`mailto:${situs.email}`}>{situs.email}</a> : <a href={ke("/koreksi/")}>Kirim koreksi</a>}
+      {situs.email && <a href={`mailto:${situs.email}`}>{situs.email}</a>}
     </div>
     <nav class="kaki__tautan" aria-label="Tautan bawah">
       <a href={ke("/koreksi/")}>Koreksi dan hapus</a>

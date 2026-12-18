@@ -1,6 +1,8 @@
 ---
 import { ke, tanpaDasar } from '../lib/tautan';
 import Logo from './Logo.astro';
+import Stiker from './Stiker.astro';
+import { daftarRubrik } from '../lib/rubrik';
 const jalur = tanpaDasar(Astro.url.pathname);
 const aktif = (p: string) => (jalur === p || jalur.startsWith(p) ? 'page' : undefined);
 const tautan = [
@@ -25,11 +27,17 @@ const tautan = [
   <button class="tombol tombol-menu" type="button" data-buka-menu aria-haspopup="dialog" aria-controls="menu-seluler">Menu</button>
 
   <dialog class="menu" id="menu-seluler" aria-label="Menu">
-    <button class="tombol tombol--kuning tombol--rapat menu__tutup" type="button" data-tutup-menu>Tutup</button>
-    <div class="menu__isi">
-      {tautan.map((t) => <a href={ke(t.href)} aria-current={aktif(t.href)}>{t.nama}</a>)}
-      <a class="tombol tombol--kuning menu__gabung" href={ke("/gabung/")} style="font-size:20px;letter-spacing:0;line-height:1;padding:0 32px;min-height:60px">Gabung SPASI</a>
-      <a class="menu__kecil" href={ke("/koreksi/")}>Koreksi dan hapus</a>
+    <div class="menu__panel">
+      <div class="menu__pegangan" aria-hidden="true"></div>
+      <button class="tombol tombol--kuning tombol--rapat menu__tutup" type="button" data-tutup-menu>Tutup</button>
+      <nav class="menu__isi" aria-label="Menu">
+        {tautan.map((t, i) => <a href={ke(t.href)} aria-current={aktif(t.href)} style={`--i:${i}`}>{t.nama}</a>)}
+        <ul class="menu__rubrik" role="list" aria-label="Langsung ke rubrik" style={`--i:${tautan.length}`}>
+          {daftarRubrik.map((r) => <li><Stiker href={ke(`/rubrik/${r.id}/`)} warna={r.id} lurus kecil>{r.nama}</Stiker></li>)}
+        </ul>
+        <a class="tombol tombol--kuning menu__gabung" href={ke("/gabung/")} style={`--i:${tautan.length + 1}`}>Gabung SPASI</a>
+        <a class="menu__kecil" href={ke("/koreksi/")} style={`--i:${tautan.length + 2}`}>Koreksi dan hapus</a>
+      </nav>
     </div>
   </dialog>
 </header>
