@@ -20,9 +20,9 @@ jobs:
   bangun:
     runs-on: ubuntu-latest
     env:
-      # Alamat GitHub Pages untuk repo ini. Pindah ke domain sendiri: ubah SITE_URL, kosongkan BASE_PATH.
+      # Alamat GitHub Pages untuk repo ini. BASE_PATH peka huruf besar-kecil: samakan persis dengan nama repo. Pindah ke domain sendiri: ubah SITE_URL, kosongkan BASE_PATH.
       SITE_URL: https://ardelyo.github.io
-      BASE_PATH: /jurnalspasi
+      BASE_PATH: /JurnalSpasi
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

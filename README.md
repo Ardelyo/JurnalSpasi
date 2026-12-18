@@ -47,7 +47,7 @@ Workflow `.github/workflows/pages.yml` membangun dan menerbitkan situs setiap ad
 
 1. Di GitHub: **Settings > Pages > Build and deployment > Source: GitHub Actions** (sekali saja).
 2. Gabungkan perubahan ke `main`, atau jalankan workflow dari tab **Actions**.
-3. Situs terbit di `https://ardelyo.github.io/jurnalspasi/`.
+3. Situs terbit di `https://ardelyo.github.io/JurnalSpasi/`.
 
 Alamat itu diatur oleh `SITE_URL` dan `BASE_PATH` di workflow. Semua tautan internal lewat `src/lib/tautan.ts`, jadi
 pindah ke domain sendiri cukup dengan mengganti `SITE_URL` dan mengosongkan `BASE_PATH`. GitHub Pages tidak membaca
