@@ -5,7 +5,7 @@ import '@fontsource-variable/gabarito/wght.css';
 import gabaritoLatin from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
-import { situs, formulir } from '../config';
+import { situs, formulir, demo } from '../config';
 
 interface Props {
   judul?: string;
@@ -56,6 +56,7 @@ const dataSitus = {
     <link rel="canonical" href={kanonik} />
     <meta name="theme-color" content="#1560D6" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {demo.aktif && !formulir.supabaseUrl && <meta name="spasi-demo" content="1" />}
 
     <link rel="icon" href={ke("/favicon.svg")} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={ke("/apple-touch-icon.png")} />
@@ -90,6 +91,7 @@ const dataSitus = {
     <ClientRouter />
     <script>
       import '../scripts/ui.ts';
+      import '../scripts/demo-publik.ts';
     </script>
     {formulir.beacon && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: formulir.beacon })} is:inline></script>

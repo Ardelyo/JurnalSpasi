@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { demo } from '../../config';
+import '../../styles/studio.css';
+---
+<Base
+  judul="Studio redaksi"
+  deskripsi="Ruang kerja redaksi Jurnal SPASI: anggota menulis, editor menyunting, pembina menyetujui sebelum berita terbit."
+  noindex
+>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Studio redaksi</h1>
+      <p class="lead" style="margin-top:24px">Tulis, sunting, setujui, terbit.</p>
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--putih studio" aria-label="Studio" style="padding-bottom:calc(var(--tinggi-lengkung) + 32px)">
+    <div class="bungkus">
+      {demo.aktif && (
+        <p class="studio-demo" role="note"><b>Mode demo.</b> Semua data tersimpan di peramban ini saja, bukan di server. Akun contoh hanya untuk peragaan, bukan keamanan sungguhan.</p>
+      )}
+      <div id="studio-isi">
+        <noscript><p class="kosong-kartu">Studio butuh JavaScript. Aktifkan di peramban, lalu muat ulang halaman ini.</p></noscript>
+        <p class="kosong" data-memuat>Memuat Studio…</p>
+      </div>
+      <p class="studio-toast" id="studio-toast" role="status" aria-live="polite" data-tampil="tidak"></p>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/studio.ts';
+  </script>
+</Base>

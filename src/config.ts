@@ -60,3 +60,10 @@ export const formulir = {
   supabaseKey: (import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined) ?? '',
   beacon: (import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefined) ?? '',
 };
+
+/**
+ * MODE DEMO. Bila true dan Supabase belum tersambung, formulir menyimpan data di peramban (localStorage)
+ * dan /studio/ bisa dipakai dengan akun contoh, untuk memperagakan alur dari pendaftaran sampai terbit.
+ * Ini bukan keamanan sungguhan. WAJIB false sebelum rilis (scripts/cek-rilis.mjs menolak rilis bila true).
+ */
+export const demo = { aktif: true } as const;

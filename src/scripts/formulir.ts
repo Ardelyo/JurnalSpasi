@@ -85,6 +85,22 @@ async function kirim(form: HTMLFormElement, ev: SubmitEvent) {
     status.dataset.status = 'galat';
     status.textContent = teks;
   };
+  const modeDemo = !!document.querySelector('meta[name=spasi-demo]');
+  if ((!url || !kunci) && tabel && modeDemo) {
+    const isi: Record<string, unknown> = {};
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[name]').forEach((k) => {
+      if (k.name === 'situs_web' || k.name === 'mulai' || k.disabled) return;
+      if (k instanceof HTMLInputElement && k.type === 'radio') {
+        if (k.checked) isi[k.name] = k.value;
+      } else if (k instanceof HTMLInputElement && k.type === 'checkbox') isi[k.name] = k.checked;
+      else isi[k.name] = k.value.trim() || null;
+    });
+    const demo = await import('./demo/store.ts');
+    const hasil = demo.tambahBaris(tabel as 'oprec' | 'koreksi' | 'pertanyaan', isi);
+    if (hasil.ok) tampilkanSukses();
+    else galat(hasil.galat);
+    return;
+  }
   if (!url || !kunci || !tabel) {
     galat(`Formulir belum tersambung. Sementara, kirim lewat DM Instagram @${ig}.`);
     return;

@@ -1,4 +1,5 @@
 ---
+import DemoTerbit from '../components/DemoTerbit.astro';
 import { ke } from '../lib/tautan';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -148,6 +149,8 @@ const d = terbaru?.data;
       </ul>
     </div>
   </section>
+
+  <DemoTerbit />
 
   {dariPertanyaan.length > 0 && (
     <section class="blok blok--naik blok--langit tanya-blok" aria-labelledby="h-tanya">

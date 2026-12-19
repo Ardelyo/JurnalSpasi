@@ -35,7 +35,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Halaman contoh dan galat tidak masuk peta situs.
-      filter: (halaman) => !halaman.includes('/404') && !halaman.includes('/contoh-'),
+      filter: (halaman) => !halaman.includes('/404') && !halaman.includes('/contoh-') && !halaman.includes('/studio') && !halaman.includes('/baca'),
     }),
   ],
   markdown: {
