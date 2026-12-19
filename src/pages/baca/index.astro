@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { ke } from '../../lib/tautan';
+import '../../styles/studio.css';
+---
+<Base
+  judul="Baca berita"
+  deskripsi="Halaman baca berita yang diterbitkan lewat Studio redaksi (mode demo, tersimpan di peramban)."
+  noindex
+>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning" id="baca-judul">Memuat berita…</h1>
+    </div>
+  </Hero>
+  <section class="blok blok--naik blok--putih" aria-label="Isi berita" style="padding-bottom:calc(var(--tinggi-lengkung) + 32px)">
+    <div class="bungkus">
+      <div id="baca-isi"><p class="kosong">Memuat…</p></div>
+      <div class="baca-tindak">
+        <a class="tombol tombol--garis" href={ke('/berita/')}>Kembali ke berita</a>
+        <a class="tombol tombol--garis" href={ke('/koreksi/')} id="baca-koreksi">Ada yang keliru? Kirim koreksi</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/baca.ts';
+  </script>
+</Base>

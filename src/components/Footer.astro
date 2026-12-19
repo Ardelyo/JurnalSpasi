@@ -1,6 +1,6 @@
 ---
 import { ke } from '../lib/tautan';
-import { situs } from '../config';
+import { situs, demo } from '../config';
 interface Props { bersambung?: boolean; }
 const { bersambung = false } = Astro.props;
 ---
@@ -16,6 +16,7 @@ const { bersambung = false } = Astro.props;
       <a href={ke("/koreksi/")}>Koreksi dan hapus</a>
       <a href={ke("/kebijakan/")}>Kebijakan</a>
       <a href={ke("/tentang/")}>Tentang</a>
+      {demo.aktif && <a href={ke("/studio/")}>Studio (demo)</a>}
       <a href={ke("/arsip/")}>Arsip</a>
       <a href={ke("/rss.xml")}>RSS</a>
     </nav>

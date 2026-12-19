@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
 import Hero from './Hero.astro';
 import Stiker from './Stiker.astro';
 import KartuBerita from './KartuBerita.astro';
+import DemoTerbit from './DemoTerbit.astro';
 import damai from '../assets/foto/tangan-damai.png';
 import pensil from '../assets/foto/pensil-warna.jpg';
 import { situs } from '../config';
@@ -49,6 +50,8 @@ const posisi = [
       <Image src={damai} alt="" widths={[260, 520]} sizes="(min-width:700px) 18vw, 120px" loading="eager" />
     </div>
   </Hero>
+
+  {halaman === 1 && judulHalaman === 'Berita' && <DemoTerbit naik />}
 
   <section class="blok blok--naik blok--kuning" style="padding-bottom:104px">
     <div class="bungkus">

@@ -1,0 +1,17 @@
+---
+/** Berita yang diterbitkan lewat Studio demo (localStorage). Terisi oleh src/scripts/demo-publik.ts, hanya di mode demo. */
+import { demo } from '../config';
+import { ke } from '../lib/tautan';
+import '../styles/studio.css';
+interface Props { naik?: boolean; }
+const { naik = false } = Astro.props;
+---
+{demo.aktif && (
+  <section class:list={['blok', 'blok--putih', 'demo-terbit', { 'blok--naik': naik }]} data-demo-terbit hidden aria-labelledby="h-demo-terbit">
+    <div class="bungkus">
+      <h2 class="judul-seksi" id="h-demo-terbit">Baru dari Studio</h2>
+      <p class="catatan-demo" style="margin-top:14px;max-width:62ch">Mode demo: berita di bawah ini diterbitkan lewat <a href={ke('/studio/')}>Studio</a> dan hanya tersimpan di peramban ini.</p>
+      <ul class="demo-terbit__daftar" role="list" data-demo-daftar></ul>
+    </div>
+  </section>
+)}

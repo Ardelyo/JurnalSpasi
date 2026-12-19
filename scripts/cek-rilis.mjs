@@ -30,6 +30,8 @@ if (/kebijakanBerlakuSejak:\s*'',/.test(config)) gagal('kebijakanBerlakuSejak ko
 if (/email:\s*'',/.test(config)) gagal('situs.email kosong: tidak ada alamat surel redaksi yang bukan milik pribadi siswa.', 'Buat surel organisasi (bukan akun pribadi siswa) dan isi di src/config.ts.');
 if (/tenggat:\s*'',/.test(config) && /buka:\s*true/.test(config)) gagal('oprec.tenggat kosong padahal OPREC dibuka.', 'Isi tenggat pendaftaran atau ubah oprec.buka ke false.');
 
+if (/export const demo = \{ aktif: true/.test(config)) gagal('demo.aktif masih true: formulir menyimpan di peramban dan /studio/ memakai akun contoh.', 'Ubah demo.aktif ke false di src/config.ts. Studio sungguhan butuh Supabase dan Notion.');
+
 // 2. Lingkungan
 const url = process.env.SITE_URL ?? '';
 if (!url || /pages\.dev/.test(url)) gagal(`SITE_URL "${url || '(kosong)'}" belum domain final.`, 'Isi SITE_URL dengan domain resmi (milik organisasi, bukan akun pribadi siswa) di pengaturan hosting.');

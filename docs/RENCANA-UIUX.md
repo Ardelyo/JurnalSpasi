@@ -11,7 +11,7 @@ Dokumen kerja untuk redaksi, pembina, dan pengembang. Isinya dibagi tegas: **ADA
 | 0. Rilis dasar | Belum | Menunggu keputusan sekolah, akun organisasi, konten asli. Lighthouse sudah dijalankan: beranda, Tanya, dan Gabung 100/100/100/100 (mobile, lokal); halaman berita contoh 100/100/100/69 karena sengaja `noindex`. |
 | 1. Dapur redaksi | Selesai, diuji dengan Notion tiruan | Tombol Terbitkan, Catatan sistem, Periksa naskah. Pratinjau ditunda (5.5). |
 | 2. Pintu pembaca | Selesai, **kecuali pemberitahuan surel** | `/tanya/`, kontak OPREC, langkah setelah mendaftar, pesan sukses per jenis di Koreksi, migrasi `0002`, Kebijakan diperbarui. Pemberitahuan surel butuh surel organisasi dan penyedia surel (keputusan 3); belum dibangun. |
-| 3. Panel pembina | Belum | Menunggu keputusan 1. |
+| 3. Panel pembina | Peragaan saja (mode demo) | `/studio/` berjalan penuh di `localStorage`: masuk per peran, pendaftar, editor tulis, tinjauan, terbit, koreksi. Lihat `DEMO-STUDIO.md`. Versi sungguhan (Supabase Auth, terbit lewat Notion) belum dibangun dan menunggu keputusan 1. |
 | 4. Perapian | Belum | Setelah ada pembaca nyata. |
 
 Yang dipakai bawaan karena belum dijawab: pertanyaan dihapus saat diliput atau 90 hari; kontak OPREC opsional; langkah "Rapat pertama" di layar sukses OPREC memakai kata-kata umum yang perlu dicek pembina.
