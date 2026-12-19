@@ -100,7 +100,10 @@ const proses = [
         <template data-sukses>
           <div class="form__sukses" tabindex="-1">
             <h3>Masuk ke redaksi.</h3>
-            <p>Kami balas dalam {tenggat.koreksi} hari sekolah (permintaan hapus: {tenggat.hapus} hari sekolah). Terima kasih sudah memberi tahu.</p>
+            <p data-sukses-untuk="koreksi">Editor dan pembina membacanya dalam {tenggat.koreksi} hari sekolah. Kalau benar, catatan koreksi bertanggal dimuat di bawah berita.</p>
+            <p data-sukses-untuk="hapus">Pembina mengerjakannya dalam {tenggat.hapus} hari sekolah. Foto atau nama dicabut dulu; alasannya boleh ditanya belakangan.</p>
+            <p data-sukses-untuk="hak_jawab">Pemimpin redaksi dan pembina menjawab dalam {tenggat.hakJawab} hari sekolah: jawabanmu dimuat, atau kami jelaskan kenapa tidak.</p>
+            <p data-kontak-kosong>Kamu tidak mengisi kontak, jadi kami tidak bisa membalas langsung. Hasilnya bisa kamu lihat di halaman berita yang dimaksud.</p>
           </div>
         </template>
       </form>

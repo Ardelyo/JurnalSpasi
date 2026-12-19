@@ -34,6 +34,7 @@ function validasi(form: HTMLFormElement): HTMLElement | null {
     if (k.disabled || !k.required) return;
     const kosong = k instanceof HTMLInputElement && k.type === 'checkbox' ? !k.checked : !k.value.trim();
     if (kosong) tandai(k, k.dataset.galat ?? 'Bagian ini perlu diisi.');
+    else if (!(k instanceof HTMLSelectElement) && k.minLength > 0 && k.value.trim().length < k.minLength) tandai(k, k.dataset.galat ?? `Tulis minimal ${k.minLength} huruf.`);
   });
 
   form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-grup-wajib]').forEach((grup) => {
@@ -62,6 +63,9 @@ async function kirim(form: HTMLFormElement, ev: SubmitEvent) {
     const tpl = form.querySelector<HTMLTemplateElement>('template[data-sukses]');
     if (!tpl) return;
     const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    // Pesan sukses menyesuaikan jenis permintaan dan ada tidaknya kontak, supaya orang tahu apa yang terjadi berikutnya.
+    node.dataset.jenis = form.dataset.jenis ?? '';
+    node.dataset.kontak = String(data.get('kontak') ?? '').trim() ? 'ada' : 'kosong';
     form.replaceWith(node);
     node.focus();
   };
@@ -153,6 +157,22 @@ function pasangKoreksi(form: HTMLFormElement) {
   terapkan();
 }
 
+/** Penghitung sisa huruf untuk kolom ber-`data-hitung`. Pembaca layar tidak diberi pengumuman tiap ketikan (hanya teks biasa). */
+function pasangPenghitung(form: HTMLFormElement) {
+  form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-hitung]').forEach((k) => {
+    const maks = Number(k.getAttribute('maxlength') ?? 0);
+    const keluaran = k.closest('.bidang')?.querySelector<HTMLElement>('[data-sisa]');
+    if (!maks || !keluaran) return;
+    const perbarui = () => {
+      const sisa = maks - k.value.length;
+      keluaran.textContent = `${sisa} huruf lagi`;
+      keluaran.dataset.hampirHabis = sisa <= 20 ? 'ya' : 'tidak';
+    };
+    k.addEventListener('input', perbarui);
+    perbarui();
+  });
+}
+
 function pasang() {
   document.querySelectorAll<HTMLFormElement>('form[data-formulir]').forEach((form) => {
     if (form.dataset.siap) return;
@@ -164,6 +184,7 @@ function pasang() {
     form.append(stempel);
     form.addEventListener('submit', (e) => kirim(form, e as SubmitEvent));
     if (form.dataset.formulir === 'koreksi') pasangKoreksi(form);
+    pasangPenghitung(form);
   });
 }
 

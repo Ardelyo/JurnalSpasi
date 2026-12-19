@@ -30,16 +30,24 @@ Kunci `service_role` Supabase **tidak boleh** dipakai di situs ini. Jika pernah 
 ## 3. Menyiapkan formulir (Supabase), sekali saja
 
 1. Buat proyek Supabase atas nama organisasi.
-2. Buka SQL Editor, tempel isi `supabase/migrations/0001_formulir.sql`, jalankan.
+2. Buka SQL Editor, tempel isi `supabase/migrations/0001_formulir.sql`, jalankan. Lalu tempel dan jalankan `supabase/migrations/0002_pertanyaan_dan_kontak.sql` (tabel pertanyaan, kolom kontak OPREC, fungsi penghapusan yang diperbarui). Keduanya aman dijalankan ulang.
 3. Salin URL proyek dan kunci anon/publishable ke variabel lingkungan di hosting.
 4. Uji: kirim satu pendaftaran percobaan, lalu cek di Table Editor bahwa barisnya masuk. Dari peramban, membaca tabel harus **ditolak**.
 5. Migrasi sudah menyertakan: kolom dibatasi panjangnya, izin orang tua wajib, batas kiriman per alamat per hari (OPREC 3, koreksi 5; alamat IP tidak disimpan, hanya sidik harian), dan fungsi `hapus_data_lama()`.
 
-Migrasi ini sudah diuji pada Postgres lokal (batas kiriman, constraint, dan penolakan baca oleh peran `anon`), tetapi **belum dijalankan di proyek Supabase sungguhan**.
+Kedua migrasi sudah diuji pada Postgres lokal lewat `supabase/uji-migrasi.sh` (23 pemeriksaan: peran `anon` hanya bisa menambah, batasan isi, batas kiriman, penghapusan data, aman dijalankan ulang), tetapi **belum dijalankan di proyek Supabase sungguhan**. Setelah menjalankannya, uji dari peramban: kirim satu pertanyaan dan satu pendaftaran percobaan, dan pastikan membaca tabel dari peramban ditolak.
+
+**Perhatian proyek gratis:** Supabase menjeda proyek gratis yang tidak aktif selama 1 minggu. Formulir akan gagal diam-diam saat OPREC sepi lalu ramai. Pantau proyeknya atau pertimbangkan paket berbayar.
 
 ### Masa simpan data
 
-Data pendaftar dihapus setelah seleksi (bawaan 30 hari; ubah di `src/config.ts` `oprec.hapusSetelahHari` **dan** di fungsi SQL agar sama dengan yang tertulis di halaman Kebijakan). Setelah seleksi: tandai tiap pendaftar `diterima` atau `tidak_lanjut`, lalu jalankan `select public.hapus_data_lama();`. Kontak balik formulir koreksi dikosongkan saat statusnya `selesai` atau `ditolak`.
+Semua angka di bawah harus sama di tiga tempat: `src/config.ts`, fungsi SQL `hapus_data_lama`, dan halaman Kebijakan.
+
+- **Pendaftar OPREC:** dihapus 30 hari setelah dinyatakan `diterima` atau `tidak_lanjut` (`oprec.hapusSetelahHari`). **Kontak** yang diisi pendaftar dikosongkan begitu statusnya salah satu dari itu.
+- **Koreksi:** kontak balik dikosongkan saat statusnya `selesai` atau `ditolak`.
+- **Pertanyaan pembaca:** dihapus begitu statusnya `diliput` atau `tidak_diliput`, dan paling lama 90 hari setelah dikirim (`tanya.simpanHari`). Formulirnya tidak menanyakan nama atau kelas.
+
+Setelah seleksi atau tiap bulan: ubah status baris yang sudah selesai, lalu jalankan `select public.hapus_data_lama();`. Fungsi itu tidak berjalan sendiri kecuali dijadwalkan (pg_cron).
 
 ## 4. Alur terbit berita
 
@@ -98,7 +106,8 @@ Salin dan isi, lalu simpan tempat semua pengurus bisa menemukannya.
 Jalankan `node scripts/cek-rilis.mjs --lunak` untuk daftar otomatis, lalu pastikan juga hal-hal yang tidak bisa dicek mesin:
 
 - [ ] Sekolah mengizinkan situs ini terbit dan menunjuk pembina.
-- [ ] Formulir izin orang tua (foto, nama panggilan) sudah ada dan dipakai.
+- [ ] Formulir izin orang tua (foto, nama panggilan) sudah ada dan dipakai, dan menyebut kontak opsional di formulir OPREC.
+- [ ] Pembina tahu cara membaca tiga tabel (oprec, koreksi, pertanyaan) dan menjalankan `hapus_data_lama()`.
 - [ ] Kebijakan sudah ditinjau pihak sekolah (privasi anak, perlindungan data) lalu `kebijakanDisetujui: true`.
 - [ ] Domain milik organisasi; `SITE_URL` diisi.
 - [ ] Supabase tersambung dan diuji (kirim percobaan, baca dari peramban ditolak).

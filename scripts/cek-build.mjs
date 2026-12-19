@@ -52,6 +52,8 @@ for (const f of halaman) {
   if ((h.match(/<h1[\s>]/g) ?? []).length !== 1) catat(rel, 'harus tepat satu <h1>');
   for (const img of h.matchAll(/<img\b[^>]*>/g)) if (!/\balt(?=[\s=>])/.test(img[0])) catat(rel, `gambar tanpa alt: ${img[0].slice(0, 80)}`);
   if (/\[ISI[^\]]*\]/.test(h)) catat(rel, 'masih memuat penanda [ISI]');
+  // Kompiler Astro menggandakan <a> yang diletakkan langsung di dalam <template>, dan salinannya membungkus bagian halaman sesudahnya.
+  if (/<a\b[^>]*>\s*<(section|header|footer|main|nav)\b/.test(h)) catat(rel, '<a> membungkus <section>/<header>/<footer>: kemungkinan tautan di dalam <template> (gunakan set:html)');
   for (const a of h.matchAll(/<a\b[^>]*\bhref="(\/[^"#?][^"]*)"/g)) {
     const u = a[1];
     if (u.startsWith('//')) continue;

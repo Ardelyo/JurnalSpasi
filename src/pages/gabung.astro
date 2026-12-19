@@ -116,6 +116,11 @@ import '../styles/beranda.css';
               <p class="galat-bidang" id="f-alasan-g"></p>
             </div>
             <div class="bidang">
+              <label for="f-kontak">Kontak untuk kabar seleksi (boleh dikosongkan)</label>
+              <input class="isian" id="f-kontak" name="kontak" maxlength="100" autocomplete="off" placeholder="WhatsApp atau Instagram, boleh milik orang tua" aria-describedby="f-kontak-p" />
+              <p class="petunjuk" id="f-kontak-p">Hanya dipakai untuk memberi kabar seleksi, lalu dihapus. Kalau kosong, kami mencarimu lewat kelas.</p>
+            </div>
+            <div class="bidang">
               <label class="centang">
                 <input type="checkbox" name="izin_orang_tua" required data-galat="Orang tua atau wali perlu mengizinkan dulu, ya." />
                 <span>Orang tua atau wali sudah mengizinkan aku mendaftar.</span>
@@ -130,7 +135,12 @@ import '../styles/beranda.css';
             <template data-sukses>
               <div class="form__sukses" tabindex="-1">
                 <h3>Pendaftaranmu masuk.</h3>
-                <p>Pengumuman ada di @{situs.instagram.nama}. Terima kasih sudah mau gabung.</p>
+                <ol class="langkah" role="list">
+                  <li><b>Seleksi.</b> {oprec.tenggat ? `Pendaftaran ditutup ${oprec.tenggat}. ` : ''}Redaksi membaca semua pendaftaran.</li>
+                  <li><b>Kabar.</b> Hasilnya kami sampaikan lewat kontak yang kamu isi, dan diumumkan di @{situs.instagram.nama}.</li>
+                  <li><b>Rapat pertama.</b> Yang diterima diberi tahu jadwalnya.</li>
+                </ol>
+                <p data-kontak-kosong>Kamu tidak mengisi kontak, jadi kami akan mencarimu lewat kelas. Pantau juga @{situs.instagram.nama}.</p>
               </div>
             </template>
           </form>

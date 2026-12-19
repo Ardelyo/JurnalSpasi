@@ -12,6 +12,7 @@ const { bersambung = false } = Astro.props;
       {situs.email && <a href={`mailto:${situs.email}`}>{situs.email}</a>}
     </div>
     <nav class="kaki__tautan" aria-label="Tautan bawah">
+      <a href={ke("/tanya/")}>Kirim pertanyaan</a>
       <a href={ke("/koreksi/")}>Koreksi dan hapus</a>
       <a href={ke("/kebijakan/")}>Kebijakan</a>
       <a href={ke("/tentang/")}>Tentang</a>

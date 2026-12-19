@@ -37,6 +37,13 @@ export const oprec = {
   hapusSetelahHari: 30,
 } as const;
 
+export const tanya = {
+  /** Pertanyaan pembaca dihapus paling lambat berapa hari setelah dikirim (juga dihapus begitu sudah diliput). Samakan dengan supabase/migrations/0002. */
+  simpanHari: 90,
+  /** Panjang maksimal pertanyaan (samakan dengan batas di basis data). */
+  maksHuruf: 140,
+} as const;
+
 /** Batas waktu menanggapi, dalam hari sekolah (rencana, bagian Konten dan alur redaksi). */
 export const tenggat = { koreksi: 3, hapus: 1, hakJawab: 3 } as const;
 
