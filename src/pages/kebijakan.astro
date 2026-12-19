@@ -2,12 +2,12 @@
 import { ke } from '../lib/tautan';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { situs, oprec, tenggat } from '../config';
+import { situs, oprec, tenggat, tanya } from '../config';
 const daftarIsi = [
   ['redaksi', 'Kebijakan redaksi', 'pelajar'],
   ['koreksi', 'Koreksi dan hak jawab', 'news'],
   ['foto-privasi', 'Foto dan privasi', 'karya'],
-  ['data-oprec', 'Data pendaftar dan pelapor', 'podcast'],
+  ['data-oprec', 'Data pendaftar, pelapor, dan penanya', 'podcast'],
   ['komentar', 'Komentar', 'video'],
   ['pembaca', 'Data pembaca', 'langit'],
   ['lisensi', 'Lisensi dan kredit', 'navy'],
@@ -82,11 +82,12 @@ const janji = [
           <li><strong>Siswa yang berurusan dengan masalah disiplin atau hukum:</strong> identitasnya tidak dimuat, mengacu pada Pedoman Pemberitaan Ramah Anak dari Dewan Pers.</li>
         </ul>
 
-        <h2 id="data-oprec">Data pendaftar dan pelapor</h2>
-        <p>Formulir pendaftaran OPREC dan formulir koreksi menyimpan datamu di tempat tertutup. Hanya pembina dan panitia OPREC yang bisa membacanya; tidak ada yang tampil di situs.</p>
+        <h2 id="data-oprec">Data pendaftar, pelapor, dan penanya</h2>
+        <p>Formulir pendaftaran OPREC, formulir koreksi, dan formulir pertanyaan menyimpan datamu di tempat tertutup. Hanya pembina dan panitia redaksi yang bisa membacanya; tidak ada yang tampil di situs.</p>
         <ul>
-          <li>Data pendaftar dihapus {oprec.hapusSetelahHari} hari setelah seleksi.</li>
+          <li>Data pendaftar dihapus {oprec.hapusSetelahHari} hari setelah seleksi. Kontak yang kamu isi di OPREC hanya untuk memberi kabar seleksi, dan dikosongkan begitu hasilnya diputuskan.</li>
           <li>Kontak balik di formulir koreksi hanya dipakai untuk membalas, lalu dihapus.</li>
+          <li>Formulir pertanyaan tidak menanyakan nama atau kelas. Kontak boleh dikosongkan. Pertanyaan dihapus begitu sudah diliput atau diputuskan tidak diliput, dan paling lama {tanya.simpanHari} hari setelah dikirim. Kalau jadi berita, pertanyaannya dimuat tanpa namamu.</li>
           <li>Pendaftar wajib memastikan orang tua atau wali sudah mengizinkan.</li>
           <li>Formulir dilindungi dari spam tanpa teka-teki gambar, dan dibatasi jumlah kirimannya per alamat.</li>
         </ul>

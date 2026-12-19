@@ -2452,3 +2452,56 @@ button.stiker:active {
   .kaki__atas { gap: 12px 40px; padding-top: 40px; }
   .kaki__tautan { gap: 4px 28px; margin-top: 12px; }
 }
+
+/* ---- formulir: penghitung huruf, langkah sukses, pesan menurut jenis ------- */
+.bidang .hitung {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: right;
+  opacity: 0.75;
+}
+.bidang .hitung[data-hampir-habis='ya'] {
+  opacity: 1;
+  color: var(--kuning);
+}
+.form__sukses .langkah {
+  list-style: none;
+  counter-reset: langkah;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.form__sukses .langkah li {
+  counter-increment: langkah;
+  position: relative;
+  padding-left: 46px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.form__sukses .langkah li::before {
+  content: counter(langkah);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--kuning);
+  color: var(--navy);
+  font-weight: 900;
+}
+/* Pesan sukses yang bervariasi: hanya yang cocok dengan jenis/kontak yang tampil. */
+.form__sukses [data-sukses-untuk],
+.form__sukses [data-kontak-kosong] {
+  display: none;
+}
+.form__sukses[data-jenis='koreksi'] [data-sukses-untuk='koreksi'],
+.form__sukses[data-jenis='hapus'] [data-sukses-untuk='hapus'],
+.form__sukses[data-jenis='hak_jawab'] [data-sukses-untuk='hak_jawab'],
+.form__sukses[data-kontak='kosong'] [data-kontak-kosong] {
+  display: block;
+}

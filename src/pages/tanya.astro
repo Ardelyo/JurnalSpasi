@@ -1,0 +1,129 @@
+---
+import { ke } from '../lib/tautan';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stiker from '../components/Stiker.astro';
+import { situs, formulir, tanya } from '../config';
+import { semuaBerita } from '../lib/berita';
+import { rubrik } from '../lib/rubrik';
+
+const semua = await semuaBerita();
+const contoh = semua.filter((b) => b.data.pertanyaan).slice(0, 3);
+// Rubrik yang masuk akal ditebak penanya. Karya (kiriman) punya jalur sendiri lewat Gabung.
+const pilihRubrik = ['pelajar', 'duluh', 'video', 'podcast', 'news'] as const;
+const langkah = [
+  ['Kami baca semuanya.', 'Setiap pertanyaan dibaca redaksi, bukan disaring mesin.'],
+  ['Yang paling sering ditanya diliput dulu.', 'Pertanyaan yang sama dari banyak siswa naik ke atas.'],
+  ['Jadi berita, tanpa namamu.', 'Pertanyaannya tampil sebagai stiker di berita, tanpa nama dan tanpa kelas.'],
+];
+---
+<Base
+  judul="Kirim pertanyaan"
+  deskripsi="Penasaran soal sekolah? Kirim satu pertanyaan ke Jurnal SPASI. Yang paling sering ditanya kami liput jadi berita."
+  kakiBersambung
+>
+  <Hero kelas="hero--halaman">
+    <div class="bungkus">
+      <h1 class="display judul-kuning">Kamu nanya, kami liput.</h1>
+      <p class="lead" style="margin-top:24px">Satu pertanyaan cukup. Tanpa nama, tanpa kelas.</p>
+    </div>
+  </Hero>
+
+  <section class="blok blok--naik blok--navy" id="kirim" aria-labelledby="h-kirim" style="padding-bottom:calc(var(--tinggi-lengkung) + 32px)">
+    <div class="bungkus dua-kolom">
+      <div>
+        <h2 class="judul-seksi" id="h-kirim">Apa yang bikin kamu penasaran?</h2>
+        <p class="lead" style="margin-top:28px">Soal kantin, lapangan, jadwal, guru, atau cerita lama sekolah. Tulis dengan bahasamu sendiri.</p>
+        <ol class="tanya-langkah" role="list">
+          {langkah.map(([judul, isi]) => (
+            <li><b>{judul}</b><span>{isi}</span></li>
+          ))}
+        </ol>
+      </div>
+
+      <form class="form" novalidate data-formulir="tanya" data-tabel="pertanyaan" data-url={formulir.supabaseUrl} data-key={formulir.supabaseKey} data-ig={situs.instagram.nama}>
+        <div class="bidang">
+          <label for="t-tanya">Pertanyaanmu</label>
+          <textarea
+            class="isian"
+            id="t-tanya"
+            name="pertanyaan"
+            required
+            minlength="4"
+            maxlength={tanya.maksHuruf}
+            rows="3"
+            data-hitung
+            placeholder="Contoh: Kenapa lapangan selalu banjir kalau hujan?"
+            data-galat="Tulis pertanyaanmu dulu, ya. Satu kalimat cukup."
+            aria-describedby="t-tanya-g t-tanya-sisa"
+          ></textarea>
+          <p class="galat-bidang" id="t-tanya-g"></p>
+          <p class="hitung" id="t-tanya-sisa" data-sisa></p>
+        </div>
+        <fieldset class="bidang">
+          <legend>Menurutmu cocoknya di rubrik apa? (boleh dilewati)</legend>
+          <div class="pilihan">
+            {pilihRubrik.map((id) => (
+              <label>
+                <input type="radio" name="rubrik" value={id} />
+                <Stiker warna={id} lurus>{rubrik[id].nama}</Stiker>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="bidang">
+          <label for="t-kontak">Kontak kalau mau kami kabari (boleh dikosongkan)</label>
+          <input class="isian" id="t-kontak" name="kontak" maxlength="100" autocomplete="off" placeholder="Instagram atau WhatsApp" aria-describedby="t-kontak-p" />
+          <p class="petunjuk" id="t-kontak-p">Hanya dipakai untuk memberi tahu kalau pertanyaanmu jadi berita. Dihapus setelah itu.</p>
+        </div>
+        <div class="jebakan" aria-hidden="true"><label>Jangan diisi<input type="text" name="situs_web" tabindex="-1" autocomplete="off" /></label></div>
+        <div><button class="tombol tombol--kuning" type="submit">Kirim pertanyaan</button></div>
+        <p class="form__status" role="status" aria-live="polite" data-status></p>
+        <template data-sukses>
+          <div class="form__sukses" tabindex="-1">
+            <h3>Pertanyaanmu masuk.</h3>
+            <!-- Tautan disuntik lewat set:html: <a> langsung di dalam <template> membuat kompiler Astro menggandakannya ke luar template. -->
+            <p set:html={`Redaksi akan membacanya. Yang paling sering ditanya kami liput lebih dulu, jadi cek <a href="${situs.instagram.url}" rel="noopener">@${situs.instagram.nama}</a> dan halaman <a href="${ke('/berita/')}">Berita</a>.`} />
+            <p data-kontak-kosong>Kamu tidak mengisi kontak, jadi kami tidak bisa memberi kabar langsung. Kalau jadi berita, pertanyaannya tampil sebagai stiker di beritanya.</p>
+          </div>
+        </template>
+      </form>
+    </div>
+  </section>
+
+  {contoh.length > 0 && (
+    <section class="blok blok--naik blok--kuning" aria-labelledby="h-contoh">
+      <div class="bungkus">
+        <h2 class="judul-seksi" id="h-contoh">Pertanyaan yang sudah jadi berita.</h2>
+        <ol class="tanya-contoh" role="list">
+          {contoh.map((b, i) => (
+            <li>
+              <a href={ke(`/berita/${b.id}/`)}>
+                <Stiker warna={b.data.rubrik} miring={[-4, 3, -2][i]}>{b.data.pertanyaan}</Stiker>
+                <span class="tanya-contoh__jawab"><small>Jadi berita</small><b>{b.data.judul}</b></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style is:global>
+  .tanya-langkah { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 18px; max-width: 52ch; }
+  .tanya-langkah li { display: grid; gap: 2px; padding-left: 20px; border-left: 4px solid var(--kuning); }
+  .tanya-langkah b { font-size: 21px; font-weight: 800; letter-spacing: -0.01em; }
+  .tanya-langkah span { font-weight: 600; opacity: 0.9; line-height: 1.4; }
+  .tanya-contoh { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 18px; }
+  .tanya-contoh a { display: grid; gap: 14px; justify-items: start; padding: 22px; border: var(--garis); border-radius: 26px; background: var(--putih); color: var(--navy); text-decoration: none; box-shadow: 6px 6px 0 var(--navy); }
+  .tanya-contoh__jawab { display: grid; gap: 2px; }
+  .tanya-contoh__jawab small { font-size: 14px; font-weight: 700; opacity: 0.7; }
+  .tanya-contoh__jawab b { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.015em; }
+  @media (hover: hover) { .tanya-contoh a:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--navy); } }
+  .tanya-contoh a:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--navy); }
+  @media (min-width: 820px) { .tanya-contoh { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+</style>
+<script>
+  import '../scripts/formulir.ts';
+</script>
