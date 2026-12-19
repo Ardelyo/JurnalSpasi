@@ -172,3 +172,4 @@ fieldset.ed__sumber > legend, fieldset.ed__foto > legend { padding: 0 10px; font
 .demo-kartu { transition: transform var(--dur-cepat) var(--ease-keluar), box-shadow var(--dur-cepat) var(--ease-keluar), background-color var(--dur-cepat) ease; }
 .demo-kartu h3 { font-size: 22px; font-weight: 900; line-height: 1.15; }
 .demo-kartu p { font-weight: 600; line-height: 1.35; }
+

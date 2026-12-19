@@ -333,13 +333,13 @@ Prinsip: gerak menjawab tindakan (buka menu, tekan tombol, kirim formulir) atau 
 
 | Sasaran | Ukuran | Status |
 |---|---|---|
-| JavaScript beranda | ≤ 50 KB gzip | ✔ 4,5 KB |
-| Lighthouse mobile | ≥ 90 beranda dan satu berita | ⚠ belum dijalankan |
-| Kontras teks | WCAG AA (4,5:1) | ⚠ stiker kuning dan hijau di atas putih belum diaudit |
+| JavaScript beranda | ≤ 50 KB gzip | ✔ 6,7 KB |
+| Lighthouse mobile | ≥ 90 beranda dan satu berita | ✔ 100/100/100/100 (lokal); berita contoh 69 di SEO karena `noindex` |
+| Kontras teks | WCAG AA (4,5:1) | ✔ axe (WCAG A/AA) bersih di semua halaman, desktop dan ponsel, setelah digulir penuh, dan di semua tampilan Studio. Teks di kartu Video, Podcast, Karya memakai `--tinta-warna` (#0d1426) karena putih atau navy hanya 3,5-4,3:1. Audit manual (mis. teks di atas foto) belum |
 | Fokus keyboard | Terlihat di semua kontrol | ✔ cincin fokus formulir; ⚠ audit penuh belum |
 | Pembaca layar | Formulir dan menu dibaca benar | ⚠ belum diuji nyata |
 | Target sentuh | ≥ 44 px (rancangan 52 px) | ✔ |
-| Tanpa gulir horizontal | 320-1920 px | ✔ 22 halaman, 17 lebar |
+| Tanpa gulir horizontal | 320-1920 px | ✔ 22 halaman, 17 lebar (halaman Studio dan baca: 9 lebar) |
 | Mode kontras tinggi | Bentuk tetap terbaca | ✔ garis tepi ditambah |
 | Peramban | Chrome, Safari iOS, Firefox | ⚠ hanya Chromium diuji |
 

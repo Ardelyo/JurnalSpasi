@@ -100,10 +100,10 @@ function viewMasuk() {
       <p class="masuk__peran"><b>Baru mendaftar?</b> <a href="${ke('/gabung/')}">Daftar OPREC dulu</a>. Setelah pembina menerimamu, kamu dapat nama dan kode masuk.</p>
     </div>
     <div class="masuk__kanan">
-      <h3 class="studio-h3">Masuk cepat (akun contoh)</h3>
+      <h2 class="studio-h3">Masuk cepat (akun contoh)</h2>
       <div class="cepat-daftar">${kartu}</div>
       <form class="masuk__form" data-form="masuk" novalidate>
-        <h3 class="studio-h3">Atau pakai nama dan kode</h3>
+        <h2 class="studio-h3">Atau pakai nama dan kode</h2>
         <div class="bidang"><label for="m-nama">Nama panggilan</label><input class="isian" id="m-nama" name="nama" autocomplete="off" autocapitalize="words" /></div>
         <div class="bidang"><label for="m-kode">Kode masuk</label><input class="isian" id="m-kode" name="kode" autocomplete="off" autocapitalize="none" spellcheck="false" /></div>
         <p class="galat-bidang" role="alert" id="m-galat">${esc(pesanMasuk)}</p>
@@ -131,14 +131,14 @@ function viewTab(tab: string, a: S.Akun): string {
   if (tab === 'naskah') {
     const mine = s.naskah.filter((n) => n.penulisId === a.id).sort((x, y) => y.diubah.localeCompare(x.diubah));
     if (!mine.length) return kosong('Belum ada naskah.', 'Mulai dari satu pertanyaan: apa yang bikin kamu penasaran di sekolah?', '<button class="tombol" type="button" data-aksi="baru">Tulis naskah pertama</button>');
-    return `<ul class="daftar" role="list">${mine.map((n) => kartuNaskah(n, a, true)).join('')}</ul>`;
+    return `<h2 class="sr-only">Naskah saya</h2><ul class="daftar" role="list">${mine.map((n) => kartuNaskah(n, a, true)).join('')}</ul>`;
   }
   if (tab === 'tinjau') {
     const perluEditor = s.naskah.filter((n) => n.status === 'Disunting');
     const perluPembina = s.naskah.filter((n) => n.status === 'Cek pembina');
     const terbit = s.naskah.filter((n) => n.status === 'Terbit');
     const bagian = (judul: string, daftar: S.Naskah[], petunjuk: string) =>
-      `<section class="studio-bagian"><h3 class="studio-h3">${esc(judul)} <span class="jumlah">${daftar.length}</span></h3>${
+      `<section class="studio-bagian"><h2 class="studio-h3">${esc(judul)} <span class="jumlah">${daftar.length}</span></h2>${
         daftar.length ? `<ul class="daftar" role="list">${daftar.map((n) => kartuNaskah(n, a, false)).join('')}</ul>` : `<p class="kosong">${esc(petunjuk)}</p>`
       }</section>`;
     return (
@@ -161,9 +161,9 @@ function viewTab(tab: string, a: S.Akun): string {
         <button class="tombol tombol--garis tombol--rapat" type="button" data-aksi="tolak" data-id="${p.id}">Tidak lanjut</button></div>` : ''}
       ${p.akunId ? `<p class="kecil">Akun dibuat: ${esc(s.akun.find((x) => x.id === p.akunId)?.nama ?? '')}. Kodenya ada di tab Akun.</p>` : ''}
     </li>`;
-    return `<section class="studio-bagian"><h3 class="studio-h3">Perlu diputuskan <span class="jumlah">${baru.length}</span></h3>${
+    return `<section class="studio-bagian"><h2 class="studio-h3">Perlu diputuskan <span class="jumlah">${baru.length}</span></h2>${
       baru.length ? `<ul class="daftar" role="list">${baru.map(kartu).join('')}</ul>` : '<p class="kosong">Semua pendaftar sudah diputuskan.</p>'
-    }</section>${putus.length ? `<section class="studio-bagian"><h3 class="studio-h3">Sudah diputuskan <span class="jumlah">${putus.length}</span></h3><ul class="daftar" role="list">${putus.map(kartu).join('')}</ul></section>` : ''}
+    }</section>${putus.length ? `<section class="studio-bagian"><h2 class="studio-h3">Sudah diputuskan <span class="jumlah">${putus.length}</span></h2><ul class="daftar" role="list">${putus.map(kartu).join('')}</ul></section>` : ''}
     <p class="kecil catatan-demo">Kontak pendaftar dikosongkan otomatis begitu diputuskan, sesuai kebijakan data.</p>`;
   }
   if (tab === 'permintaan') {
@@ -196,14 +196,14 @@ function viewTab(tab: string, a: S.Akun): string {
   return '';
 }
 
-const kosong = (judul: string, isi: string, aksi = '') => `<div class="kosong-kartu"><h3 class="studio-h3">${esc(judul)}</h3><p>${esc(isi)}</p>${aksi}</div>`;
+const kosong = (judul: string, isi: string, aksi = '') => `<div class="kosong-kartu"><h2 class="studio-h3">${esc(judul)}</h2><p>${esc(isi)}</p>${aksi}</div>`;
 
 function kartuNaskah(n: S.Naskah, a: S.Akun, milikku: boolean) {
   const kembali = n.status === 'Menulis' ? [...n.catatan].reverse().find((c) => c.jenis === 'kembali') : null;
   const bisaUbah = S.bolehUbah(n, a);
   return `<li class="kartu-n" data-status="${esc(n.status)}">
     <div class="kartu-n__atas">${stat(n.status)} ${rub(n.rubrik)}<span class="kecil">${milikku ? '' : `oleh ${esc(n.penulis)} · `}diubah ${esc(tanggalPendek(n.diubah))}</span></div>
-    <h4 class="kartu-n__judul">${esc(n.judul) || '(Judul belum ditulis)'}</h4>
+    <h3 class="kartu-n__judul">${esc(n.judul) || '(Judul belum ditulis)'}</h3>
     ${kembali ? `<p class="kembali"><b>Catatan dari ${esc(kembali.oleh)}:</b> ${esc(kembali.teks.replace(/^Dikembalikan ke penulis:\s*/, ''))}</p>` : ''}
     <div class="tombol-baris">
       ${n.status === 'Menulis' && n.penulisId === a.id ? `<button class="tombol tombol--rapat" type="button" data-aksi="buka-tulis" data-id="${esc(n.id)}">Lanjutkan menulis</button>` : `<a class="tombol tombol--rapat" href="#/lihat/${esc(n.id)}">${a.peran !== 'anggota' && n.status !== 'Terbit' && n.penulisId !== a.id ? 'Tinjau' : 'Lihat'}</a>`}
@@ -217,8 +217,8 @@ function kartuNaskah(n: S.Naskah, a: S.Akun, milikku: boolean) {
 
 function viewTulis(id: string, a: S.Akun) {
   const n = S.ambil(id);
-  if (!n) return `<div class="kosong-kartu"><h3 class="studio-h3">Naskah tidak ditemukan.</h3><a class="tombol" href="#/naskah">Kembali ke daftar</a></div>`;
-  if (!S.bolehUbah(n, a)) return `<div class="kosong-kartu"><h3 class="studio-h3">Naskah ini tidak bisa kamu ubah sekarang.</h3><p>Pada tahap “${esc(NAMA_STATUS[n.status])}”, hanya ${n.status === 'Menulis' ? 'penulisnya' : n.status === 'Disunting' ? 'editor atau pembina' : 'pembina'} yang boleh mengubah isinya.</p><a class="tombol" href="#/lihat/${esc(n.id)}">Lihat naskah</a></div>`;
+  if (!n) return `<div class="kosong-kartu"><h2 class="studio-h3">Naskah tidak ditemukan.</h2><a class="tombol" href="#/naskah">Kembali ke daftar</a></div>`;
+  if (!S.bolehUbah(n, a)) return `<div class="kosong-kartu"><h2 class="studio-h3">Naskah ini tidak bisa kamu ubah sekarang.</h2><p>Pada tahap “${esc(NAMA_STATUS[n.status])}”, hanya ${n.status === 'Menulis' ? 'penulisnya' : n.status === 'Disunting' ? 'editor atau pembina' : 'pembina'} yang boleh mengubah isinya.</p><a class="tombol" href="#/lihat/${esc(n.id)}">Lihat naskah</a></div>`;
   const dariPenulis = n.status === 'Menulis';
   const rubrikOpsi = ['<option value="">Pilih rubrik</option>', ...RUBRIK_NASKAH.map((r) => `<option value="${r}" ${n.rubrik === r ? 'selected' : ''}>${esc(rubrik[r].nama)}: ${esc(rubrik[r].isi)}</option>`)].join('');
   const sumberBaris = (n.sumber.length ? n.sumber : [{ nama: '', jabatan: '' }]).map((s, i) => barisSumber(s.nama, s.jabatan ?? '', i)).join('');
@@ -269,7 +269,7 @@ function viewTulis(id: string, a: S.Akun) {
     </form>
     <div class="ed__pratinjau" id="ed-pratinjau" hidden></div>
     <aside class="ed__samping" aria-label="Daftar periksa">
-      <h3 class="studio-h3">Daftar periksa redaksi</h3>
+      <h2 class="studio-h3">Daftar periksa redaksi</h2>
       <ul class="periksa" id="periksa" role="list"></ul>
       <p class="kecil" id="kirim-info"></p>
       ${dariPenulis
@@ -358,9 +358,9 @@ async function kecilkan(file: File, maks = 1200): Promise<string> {
 
 function viewLihat(id: string, a: S.Akun) {
   const n = S.ambil(id);
-  if (!n) return `<div class="kosong-kartu"><h3 class="studio-h3">Naskah tidak ditemukan.</h3><a class="tombol" href="#/naskah">Kembali</a></div>`;
+  if (!n) return `<div class="kosong-kartu"><h2 class="studio-h3">Naskah tidak ditemukan.</h2><a class="tombol" href="#/naskah">Kembali</a></div>`;
   const redaksi = a.peran !== 'anggota';
-  if (!redaksi && n.penulisId !== a.id && n.status !== 'Terbit') return `<div class="kosong-kartu"><h3 class="studio-h3">Naskah ini bukan milikmu.</h3><a class="tombol" href="#/naskah">Kembali</a></div>`;
+  if (!redaksi && n.penulisId !== a.id && n.status !== 'Terbit') return `<div class="kosong-kartu"><h2 class="studio-h3">Naskah ini bukan milikmu.</h2><a class="tombol" href="#/naskah">Kembali</a></div>`;
   const hasil = periksaNaskah(n);
   const catatan = n.catatan.length
     ? `<ol class="riwayat" role="list">${[...n.catatan].reverse().map((c) => `<li data-jenis="${esc(c.jenis)}"><b>${esc(c.oleh)}</b> <span class="kecil">${esc(NAMA_PERAN[c.peran as S.Peran] ?? c.peran)} · ${esc(tanggalPendek(c.waktu))}</span><p>${esc(c.teks)}</p></li>`).join('')}</ol>`
@@ -398,10 +398,10 @@ function viewLihat(id: string, a: S.Akun) {
     <div class="ed__badan">
       <div class="lihat__naskah">${artikelHtml(n, 'h2')}</div>
       <aside class="ed__samping">
-        <h3 class="studio-h3">Tindakan</h3>${aksi}
-        <h3 class="studio-h3" style="margin-top:28px">Daftar periksa</h3>
+        <h2 class="studio-h3">Tindakan</h2>${aksi}
+        <h2 class="studio-h3" style="margin-top:28px">Daftar periksa</h2>
         <ul class="periksa" role="list">${hasil.map((p) => `<li class="periksa__butir" data-ok="${p.ok ? 'ya' : 'tidak'}" data-wajib="${p.wajib ? 'ya' : 'tidak'}"><span class="periksa__tanda" aria-hidden="true">${p.ok ? '✓' : p.wajib ? '○' : '·'}</span><span><b>${esc(p.nama)}</b>${p.ok ? '' : `<small>${esc(p.saran)}</small>`}</span></li>`).join('')}</ul>
-        <h3 class="studio-h3" style="margin-top:28px">Riwayat</h3>${catatan}
+        <h2 class="studio-h3" style="margin-top:28px">Riwayat</h2>${catatan}
       </aside>
     </div></section>`;
 }

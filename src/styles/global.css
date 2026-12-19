@@ -19,6 +19,8 @@
   --duluh: #ffd84d;
 
   --langit-pucat: #e8eefb;
+  /* Teks di atas Video, Podcast, dan Karya: putih atau navy kurang dari 4,5:1; tinta ini 4,7 sampai 5,4:1. */
+  --tinta-warna: #0d1426;
   --garis: 2px solid var(--navy);
 
   --font: 'Gabarito Variable', 'Gabarito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -1406,7 +1408,7 @@ select.isian {
 }
 .nilai__kartu--pelajar { --bg: var(--pelajar); }
 .nilai__kartu--news { --bg: var(--news); }
-.nilai__kartu--karya { --bg: var(--karya); color: var(--putih); }
+.nilai__kartu--karya { --bg: var(--karya); color: var(--tinta-warna); }
 @media (max-width: 799px) {
   .nilai__kartu:nth-child(2) {
     transform: none;
@@ -2150,9 +2152,9 @@ button.stiker:active {
 }
 .ubin--pelajar { --bg: var(--pelajar); --fg: var(--navy); }
 .ubin--duluh { --bg: var(--putih); --fg: var(--navy); }
-.ubin--video { --bg: var(--video); --fg: var(--putih); }
-.ubin--podcast { --bg: var(--podcast); --fg: var(--putih); }
-.ubin--karya { --bg: var(--karya); --fg: var(--putih); }
+.ubin--video { --bg: var(--video); --fg: var(--tinta-warna); }
+.ubin--podcast { --bg: var(--podcast); --fg: var(--tinta-warna); }
+.ubin--karya { --bg: var(--karya); --fg: var(--tinta-warna); }
 .ubin--news { --bg: var(--news); --fg: var(--navy); }
 .ubin__atas {
   display: flex;
